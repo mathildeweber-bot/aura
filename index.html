@@ -286,7 +286,7 @@ body.in-quiz { padding-bottom: calc(110px + env(safe-area-inset-bottom, 0px)); }
 .ans { font: inherit; font-size: 15px; font-weight: 600; line-height: 1.3; color: var(--ink); background: var(--surface); border: 1.5px solid var(--line); border-radius: 18px; padding: 14px 12px; min-height: 64px; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,.04); transition: border-color .15s, background .15s, opacity .2s; }
 .opts:not(.grid) .ans { min-height: 0; text-align: left; padding: 13px 16px; }
 @media (hover: hover) { .ans:hover:not(:disabled) { border-color: var(--ink); } }
-.ans.picked { border-color: var(--ink); border-width: 2px; background: var(--tile); }
+.ans.picked { border-color: #e0457b; border-width: 2px; background: #fdeef4; color: #111111; }
 .ans:disabled { cursor: default; }
 .ans.right { background: var(--good-soft); border-color: var(--good); }
 .ans.wrong { background: var(--bad-soft); border-color: var(--bad); }
@@ -612,6 +612,13 @@ body.has-cta { padding-bottom: calc(170px + env(safe-area-inset-bottom, 0px)); }
 .day-topics { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 10px 0 0; }
 .day-topics span { background: rgba(255,255,255,.7); color: #111111; border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 700; }
 .day-topics b { margin-left: auto; font-size: 13px; color: var(--on-pastel); }
+.ps-card { position: relative; z-index: 70; }
+.ps-card .btn { min-height: 0; padding: 12px; font-size: 15px; }
+.fr-preview { display: flex; flex-direction: column; gap: 8px; }
+.fr-preview .fr-board { opacity: .9; }
+.menu-btn { width: auto !important; height: auto !important; border-radius: 999px !important; padding: 7px 12px; font: inherit; font-size: 13px; font-weight: 700; }
+.quick > .quick-btn:only-child { flex-direction: row; align-items: center; gap: 12px; }
+@media (prefers-color-scheme: dark) { .ans.picked { background: rgba(224,69,123,.18); color: var(--ink); } }
 </style>
 </head>
 <body>
@@ -1411,7 +1418,7 @@ const DAYS = {
     label: "Mardi 8 décembre", short: "Mar. 8",
     cards: [
       {
-        theme: "Actualité", format: "Plusieurs réponses", type: "multi", topic: "Société",
+        theme: "Actualité", format: "Plusieurs réponses", type: "multi", topic: "Société", dig: "jeunesse",
         hook: "Pour débloquer les lycées, Matignon débloque.",
         question: "Lundi, face aux blocages de lycées et de facs depuis plus de 2 mois, Sébastien Lecornu a fait de nouvelles annonces pour les jeunes. Lesquelles ?",
         options: ["60 000 places en plus à l'université", "La suppression du baccalauréat", "100 000 étudiants boursiers en plus", "Un salaire pour tous les étudiants"],
@@ -1565,7 +1572,7 @@ function phIdentify() {
     window.posthog.setPersonProperties({ serie: currentStreak(), aura: totalAura(), jours_joues: Object.keys(profile.days).length });
   } catch (e) {}
 }
-function phConsentAsk() {
+function phConsentAsk(after) {
   if (profile.phConsent || document.querySelector(".howto")) return;
   const ov = $(`<div class="howto ph-ask" role="dialog" aria-label="Suivi de ton activité">
     <div class="howto-box">
@@ -1577,7 +1584,7 @@ function phConsentAsk() {
       </div>
     </div>
   </div>`);
-  const done = (v) => { profile.phConsent = v; saveProfile(); ov.remove(); if (v === "oui") phStart(); };
+  const done = (v) => { profile.phConsent = v; saveProfile(); ov.remove(); if (v === "oui") phStart(); if (typeof after === "function") after(); };
   ov.querySelector("#phYes").onclick = () => done("oui");
   ov.querySelector("#phNo").onclick = () => done("non");
   document.body.appendChild(ov);
@@ -1651,7 +1658,7 @@ function profileView() {
   const el = $(`<section class="past-page">
     <button type="button" class="dig-back">‹ Mon aura</button>
     <h1 class="dig-title">Profil</h1>
-    <label class="field" for="pname">Ton pseudo<input type="text" id="pname" maxlength="20" autocomplete="nickname" placeholder="Par exemple : Inès"></label>
+    <label class="field" for="pname">Ton pseudo, aussi dans le Palmarès<input type="text" id="pname" maxlength="20" autocomplete="nickname" placeholder="Par exemple : Inès"></label>
     <div class="card stats">
       <div><b>${fmt(totalAura())}</b><span>aura</span></div>
       <div><b>${daysTxt(currentStreak())}</b><span>série</span></div>
@@ -1668,7 +1675,7 @@ function profileView() {
   RULES.forEach(([ico, t, d]) => box.appendChild($(`<div class="rule"><span class="rule-ico">${esc(ico)}</span><div><b>${esc(t)}</b><span>${esc(d)}</span></div></div>`)));
   const ni = el.querySelector("#pname"); ni.value = profile.name || "";
   ni.addEventListener("input", () => { profile.name = ni.value.trim(); state.name = profile.name; saveProfile(); });
-  ni.addEventListener("change", () => { if (profile.sbReady && profile.name.length >= 2) sbUpdatePlayer({ pseudo: profile.name }); });
+  ni.addEventListener("change", () => { if (profile.name.length < 2) return; if (profile.sbReady) sbUpdatePlayer({ pseudo: profile.name }); else sbRegister(profile.name).catch(() => {}); });
   el.querySelector(".dig-back").onclick = () => { auraSub = null; render(); };
   el.querySelector("#phOk").onchange = (ev) => { profile.phConsent = ev.target.checked ? "oui" : "non"; saveProfile(); if (ev.target.checked) { if (window.posthog && window.posthog.__loaded) window.posthog.opt_in_capturing(); else phStart(); } else { try { window.posthog && window.posthog.opt_out_capturing(); } catch (e) {} } };
   if (openRules) { openRules = false; setTimeout(() => { const r = document.getElementById("rules"); if (r) r.scrollIntoView({ block: "start" }); }, 50); }
@@ -1770,7 +1777,7 @@ function introView() {
       // 2 sujets proposés (24/11) : d'abord ceux liés aux cartes du jour, puis ceux avec du nouveau, en cours, puis les autres en tournant chaque jour.
       const open = CREUSER.filter((t) => !digDone(t));
       const today = new Set(day.cards.map((c, k) => (digOfCard(c, k) || {}).id).filter(Boolean));
-      const rank = (t) => (today.has(t.id) ? 0 : digNew(t) ? 1 : digOks(t).length ? 2 : 3);
+      const rank = (t) => (today.has(t.id) ? 0 : digIsNewTopic(t) && !digDone(t) ? 1 : digNew(t) ? 2 : digOks(t).length ? 3 : 4);
       const turn = Number(dayKey().slice(-2));
       const picks = open.map((t, n) => ({ t, r: rank(t), o: (n + turn) % open.length })).sort((x, y) => x.r - y.r || x.o - y.o).slice(0, 2).map((x) => x.t);
       if (picks.length) {
@@ -1883,7 +1890,7 @@ function auraView() {
   played.forEach((p) => { (byDate[p.date] = byDate[p.date] || []).push(p); });
   const el = $(`<section class="aura-page">
     <div class="card halo">
-      <button type="button" class="menu-btn" id="openProfile" aria-label="Profil et règles du jeu"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <button type="button" class="menu-btn" id="openProfile" aria-label="Profil et règles du jeu">Profil et règles</button>
       ${profile.name ? '<span class="name-tag">' + esc(profile.name) + "</span>" : ""}
       <p class="eyebrow"><b>Mon aura</b></p>
       <p class="big">${totalAura().toLocaleString("fr-FR").replace(/\u202f/g, "\u00a0")} <span>aura</span></p>
@@ -2142,14 +2149,14 @@ function scoreView() {
     <div class="sc-dots" aria-label="${good} bonne${good > 1 ? "s" : ""} réponse${good > 1 ? "s" : ""} sur ${n}">${state.results.map((r, k) => `<span class="sc-dot ${r && r.ok ? "ok" : "ko"}" style="animation-delay:${0.5 + k * 0.15}s">${r && r.ok ? "✓" : "✕"}</span>`).join("")}</div>
     <div class="sc-chips">${state.first && onTime ? `<span class="sc-chip pink">${STAR}+1 jour de série</span>` : ""}${state.first && !onTime ? `<span class="sc-chip">Jour rattrapé</span>` : ""}${bonus ? `<span class="sc-chip pink">Palier ${state.milestone.m} jours : +${fmtN(bonus)}</span>` : ""}${!state.first ? `<span class="sc-chip">Déjà joué : pas d'aura en plus</span>` : ""}</div>
     ${state.first && !onTime ? `<p class="sc-note">Seuls les jours joués le jour même allongent ta série.</p>` : ""}
-    ${state.first ? `<div class="sc-total"><span class="sc-star">${STAR}</span><b id="scTotal">${fmtN(totalAura())}</b><small>au total</small></div>` : ""}
+    ${state.first && totalAura() > state.aura + bonus ? `<div class="sc-total"><span class="sc-star">${STAR}</span><b id="scTotal">${fmtN(totalAura())}</b><small>au total</small></div>` : ""}
     <div id="scoreWeek"></div>
     <div id="scorePseudo"></div>
     <div class="score-links"><button type="button" class="score-link" id="seeAnswers">Voir mes réponses</button></div>
   </section>`);
   if (state.first) setTimeout(() => countUp(el.querySelector("#megaN"), state.aura + bonus, 900), 150);
   // Sans écran de série (jour rattrapé ou déjà joué), la semaine reste ici.
-  if (!(state.first && onTime)) { const wk = mineView(false); wk.classList.add("score-week"); wk.insertBefore($(`<p class="score-week-title">Ta semaine</p>`), wk.firstChild); if (state.first) { const t = tipOnce("rattrape", "Un jour rattrapé rapporte 300 aura par bonne réponse au lieu de 1 000, et ne prolonge pas ta série."); if (t) wk.appendChild($(t)); } el.querySelector("#scoreWeek").replaceWith(wk); }
+  if (!(state.first && onTime)) { const wk = mineView(false); wk.classList.add("score-week"); wk.insertBefore($(`<p class="score-week-title">Ta semaine</p>`), wk.firstChild); el.querySelector("#scoreWeek").replaceWith(wk); }
   else el.querySelector("#scoreWeek").remove();
   // Pseudo demandé après la partie (28/11, décision de Mathilde) : on fait jouer d'abord, on demande ensuite.
   if (!profile.sbReady && profile.pseudoLater !== iso(new Date())) {
@@ -2337,9 +2344,14 @@ function friendsView() {
   if (!profile.sbReady) {
     const box = $(`<div class="fr-page">
       <p class="fr-lead">${profile.pendingJoin ? "Choisis un pseudo pour rejoindre le groupe de tes amis." : "Choisis un pseudo pour entrer dans le Palmarès. Les autres joueurs verront ton pseudo et ton aura de la semaine."}</p>
+      <div class="fr-preview" hidden><p class="fr-week">Cette semaine, tous les joueurs</p><ol class="fr-board"></ol></div>
       <input class="fr-input" id="frPseudo" maxlength="20" autocomplete="nickname" placeholder="Ton pseudo" aria-label="Ton pseudo">
       <button class="btn btn-play" type="button" id="frGo">Valider</button>
     </div>`);
+    // Aperçu du classement avant le pseudo (08/12) : le top 5 de la semaine.
+    (async () => { try { const rows = await sb("rpc/palmares", { method: "POST", body: { group_code: null, week_start: iso(new Date()) } }); const pv = box.querySelector(".fr-preview"), ol = pv.querySelector("ol");
+      rows.slice(0, 5).forEach((r, k) => ol.appendChild($(`<li class="fr-row"><span class="fr-rank">${r.week_aura > 0 && k < 3 ? frMedal(k) : k + 1}</span><span class="fr-name">${esc(r.pseudo)}${k < 3 && frTitle(rows, k) ? `<em class="fr-title">${frTitle(rows, k)}</em>` : ""}</span><span class="fr-aura">${fmtN(r.week_aura)}</span></li>`)));
+      if (rows.length) pv.hidden = false; } catch (e) {} })();
     const inp = box.querySelector("#frPseudo"); inp.value = profile.name || "";
     box.querySelector("#frGo").onclick = async (ev) => {
       const v = inp.value.trim();
@@ -2674,7 +2686,7 @@ if (!profile.seenIntro) setTimeout(() => {
       <button class="btn btn-play" type="button"><span class="play-ico" aria-hidden="true">▶</span>C'est parti</button>
     </div>
   </div>`);
-  ov.querySelector(".btn").onclick = () => { profile.seenIntro = 1; saveProfile(); ov.remove(); setTimeout(phConsentAsk, 600); };
+  ov.querySelector(".btn").onclick = () => { profile.seenIntro = 1; saveProfile(); ov.remove(); const go = () => { const b = document.querySelector("#cta .btn-play"); if (tab === "play" && b) b.click(); }; if (profile.phConsent) go(); else setTimeout(() => phConsentAsk(go), 300); };
   document.body.appendChild(ov);
 }, 1300);
 </script>
