@@ -582,6 +582,21 @@ body.has-cta { padding-bottom: calc(170px + env(safe-area-inset-bottom, 0px)); }
 .ps-card { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 360px; margin-top: 14px; text-align: left; }
 .ps-card .btn { margin: 0; }
 .ps-card .fr-link { align-self: center; }
+.sc-dots { display: flex; gap: 10px; justify-content: center; margin-top: 2px; }
+.sc-dot { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-size: 22px; font-weight: 800; animation: starPop .4s cubic-bezier(.2,1.4,.4,1) both; }
+.sc-dot.ok { background: #1f8a5b; color: #ffffff; }
+.sc-dot.ko { background: rgba(255,255,255,.7); color: #8a8890; }
+.sc-chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.sc-chips:empty { display: none; }
+.sc-chip { display: inline-flex; align-items: center; gap: 6px; background: #ffffff; color: #111111; border-radius: 999px; padding: 7px 14px; font-size: 15px; font-weight: 700; }
+.sc-chip.pink { background: #111111; color: #ffffff; }
+.sc-chip svg { width: 15px; height: 15px; color: #f2a6c4; }
+.sc-note { margin: -2px 0 0; font-size: 14px; max-width: 300px; }
+.sc-total { display: inline-flex; align-items: baseline; gap: 8px; background: #ffffff; color: #111111; border-radius: 18px; padding: 10px 18px; margin-top: 4px; }
+.sc-total b { font-family: var(--display); font-weight: 400; font-size: 30px; line-height: 1; font-variant-numeric: tabular-nums; }
+.sc-total small { font-size: 14px; color: #6b6a70; font-weight: 600; }
+.sc-star svg { width: 18px; height: 18px; color: #d0679a; }
+@media (prefers-reduced-motion: reduce) { .sc-dot { animation: none; } }
 </style>
 </head>
 <body>
@@ -1751,7 +1766,7 @@ function introView() {
       } else { const r = $(`<button class="btn" type="button">Revoir mes questions</button>`); r.onclick = review; setCta(r); }
     }
     const row = $(`<div class="quick"></div>`);
-    const sh = $(`<button class="quick-btn" type="button"><span class="tile-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4M5 13v6h14v-6"/></svg></span>Partager mon score</button>`); sh.onclick = () => shareScore(profile.days[dayKey()], sh); row.appendChild(sh);
+    // Partage du score retiré le 08/12 (demande de Mathilde), à reprendre plus tard.
     { const r = $(`<button class="quick-btn" type="button"><span class="tile-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5v13c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5Z M12 6v13"/></svg></span>Ce que j'ai appris</button>`); r.onclick = review; row.appendChild(r); }
     acts.appendChild(row);
   }
@@ -2101,19 +2116,14 @@ function scoreView() {
     <p class="mega" id="megaN">${state.first ? "+" + fmtN(state.aura + bonus) : good + "/" + n}</p>
     <p class="score-unit">${state.first ? "points d'aura" : "pour la gloire"}</p>
     <h1 class="page-title">${title}</h1>
-    <ul class="score-lines" id="scoreLines"></ul>
-    ${state.first ? `<p class="score-total">Ton aura totale : <b>${fmtN(totalAura())}</b></p>` : '<p class="score-total">Ce jour était déjà validé : pas de points en plus.</p>'}
+    <div class="sc-dots" aria-label="${good} bonne${good > 1 ? "s" : ""} réponse${good > 1 ? "s" : ""} sur ${n}">${state.results.map((r, k) => `<span class="sc-dot ${r && r.ok ? "ok" : "ko"}" style="animation-delay:${0.5 + k * 0.15}s">${r && r.ok ? "✓" : "✕"}</span>`).join("")}</div>
+    <div class="sc-chips">${state.first && onTime ? `<span class="sc-chip pink">${STAR}+1 jour de série</span>` : ""}${state.first && !onTime ? `<span class="sc-chip">Jour rattrapé</span>` : ""}${bonus ? `<span class="sc-chip pink">Palier ${state.milestone.m} jours : +${fmtN(bonus)}</span>` : ""}${!state.first ? `<span class="sc-chip">Déjà joué : pas d'aura en plus</span>` : ""}</div>
+    ${state.first && !onTime ? `<p class="sc-note">Seuls les jours joués le jour même allongent ta série.</p>` : ""}
+    ${state.first ? `<div class="sc-total"><span class="sc-star">${STAR}</span><b id="scTotal">${fmtN(totalAura())}</b><small>au total</small></div>` : ""}
     <div id="scoreWeek"></div>
     <div id="scorePseudo"></div>
-    <div class="score-links"><button type="button" class="score-link" id="seeAnswers">Voir mes réponses</button><button type="button" class="score-link" id="shareBtn">Partager mon score</button></div>
-    <div class="share-box" id="shareBox" hidden><p class="small">Copie ce texte et colle-le dans le groupe :</p><textarea readonly aria-label="Texte à partager"></textarea></div>
+    <div class="score-links"><button type="button" class="score-link" id="seeAnswers">Voir mes réponses</button></div>
   </section>`);
-  const lines = [[good + (good > 1 ? " bonnes réponses" : " bonne réponse") + " sur " + n, state.first ? "+" + fmtN(state.aura) : ""]];
-  if (state.first && onTime) lines.push(["Joué le jour même", "Série +1"]);
-  if (state.first && !onTime) lines.push(["Jour rattrapé : 300 par bonne réponse", "Pas de série"]);
-  if (bonus) lines.push(["Palier de " + state.milestone.m + " jours", "+" + fmtN(bonus)]);
-  const ul = el.querySelector("#scoreLines");
-  lines.forEach(([a, b], k) => { const li = $(`<li><span>${esc(a)}</span><b>${esc(b)}</b></li>`); li.style.animationDelay = (0.9 + k * 0.25) + "s"; ul.appendChild(li); });
   if (state.first) setTimeout(() => countUp(el.querySelector("#megaN"), state.aura + bonus, 900), 150);
   // Sans écran de série (jour rattrapé ou déjà joué), la semaine reste ici.
   if (!(state.first && onTime)) { const wk = mineView(false); wk.classList.add("score-week"); wk.insertBefore($(`<p class="score-week-title">Ta semaine</p>`), wk.firstChild); if (state.first) { const t = tipOnce("rattrape", "Un jour rattrapé rapporte 300 aura par bonne réponse au lieu de 1 000, et ne prolonge pas ta série."); if (t) wk.appendChild($(t)); } el.querySelector("#scoreWeek").replaceWith(wk); }
@@ -2139,7 +2149,9 @@ function scoreView() {
   } else el.querySelector("#scorePseudo").remove();
   if (good) setTimeout(confetti, 1050);
   el.querySelector("#seeAnswers").onclick = () => { state.step = "recap"; render(); };
-  const shb = el.querySelector("#shareBtn"); shb.onclick = () => shareScore(profile.days[dayKey()], shb);
+  // Aura totale (08/12) : le compteur monte de l'ancien total au nouveau.
+  const tot = el.querySelector("#scTotal");
+  if (tot && !matchMedia("(prefers-reduced-motion: reduce)").matches) { const to = totalAura(), from = Math.max(0, to - state.aura - bonus); tot.textContent = fmtN(from); setTimeout(() => { const t0 = performance.now(); const st = (t) => { const k = Math.min(1, (t - t0) / 900); tot.textContent = fmtN(Math.round((from + (to - from) * (1 - Math.pow(1 - k, 3))) / 100) * 100); if (k < 1) requestAnimationFrame(st); else { tot.textContent = fmtN(to); tot.parentNode.classList.add("bump"); } }; requestAnimationFrame(st); }, 1300); }
   const b = $(`<button class="btn" type="button">Continuer</button>`);
   b.onclick = () => { state.step = state.first && onTime ? "streak" : "intro"; render(); };
   setCta(b);
