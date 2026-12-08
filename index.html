@@ -603,6 +603,8 @@ body.has-cta { padding-bottom: calc(170px + env(safe-area-inset-bottom, 0px)); }
 @media (prefers-reduced-motion: reduce) { .sc-dot { animation: none; } }
 .dig-badge { display: inline-block; vertical-align: 2px; margin-left: 8px; background: #e0457b; color: #ffffff; border-radius: 999px; padding: 2px 9px; font-size: 11px; font-weight: 800; letter-spacing: 0.03em; text-transform: uppercase; }
 .dig-badge.dark { background: var(--ink); color: var(--surface); text-transform: none; letter-spacing: 0; font-size: 12px; }
+.dig-fresh { display: inline-flex; align-items: center; gap: 5px; color: #d0679a; font-weight: 700; }
+.dig-fresh::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #e0457b; }
 </style>
 </head>
 <body>
@@ -2465,15 +2467,14 @@ function digListView() {
     const nNew = digNew(t);
     const meta = done ? `Maîtrise : ${Math.round((good / total) * 100)} %`
       : digNewTheme(t) ? `<span class="nw">Jusqu'à ${(total * DIG_GAIN + DIG_PERFECT).toLocaleString("fr-FR").replace(/\u202f/g, "\u00a0")} aura</span>`
-      : nNew ? `<span class="dig-new">${plural(nNew, "nouvelle question").replace("nouvelle questions", "nouvelles questions")}</span>`
       : oks.length ? `<span class="dig-bar"><i style="width:${Math.round((oks.length / total) * 100)}%"></i></span>${oks.length}/${total}`
       : `<span class="nw">Jusqu'à ${(total * DIG_GAIN + DIG_PERFECT).toLocaleString("fr-FR").replace(/\u202f/g, "\u00a0")} aura</span>`;
     const b = $(`<button type="button" class="dig-tile${done ? " done" : ""}">
       <span class="dig-num k-${t.color}">${done ? "✓" : DIG_ICO}</span>
       <span class="dig-body">
-        <span class="dig-name">${esc(t.name)}${digIsNewTopic(t) ? '<span class="dig-badge">Nouveau</span>' : digFreshQ(t) ? `<span class="dig-badge dark">+${digFreshQ(t)} question${digFreshQ(t) > 1 ? "s" : ""}</span>` : ""}</span>
+        <span class="dig-name">${esc(t.name)}</span>
         <span class="dig-pitch">${esc(t.pitch)}</span>
-        <span class="dig-meta">${meta}${!done && !jokersFull() && ((profile.dig[t.id] || {}).jokerAt || 0) < total ? '<span class="dig-jk">+1 joker</span>' : ""}${(profile.jokerFrom || []).includes(t.id) ? '<span class="dig-jk won">Joker gagné</span>' : ""}</span>
+        <span class="dig-meta">${digIsNewTopic(t) ? '<span class="dig-fresh">Nouveau</span>' : digFreshQ(t) ? `<span class="dig-fresh">+${digFreshQ(t)} question${digFreshQ(t) > 1 ? "s" : ""}</span>` : ""}${meta}${!done && !jokersFull() && ((profile.dig[t.id] || {}).jokerAt || 0) < total ? '<span class="dig-jk">+1 joker</span>' : ""}${(profile.jokerFrom || []).includes(t.id) ? '<span class="dig-jk won">Joker gagné</span>' : ""}</span>
       </span>
       <span class="dig-go" aria-hidden="true">›</span>
     </button>`);
