@@ -500,8 +500,9 @@ button.fr-streak { font: inherit; font-size: 13px; font-weight: 700; background:
 .jk-dots { display: flex; gap: 6px; flex: none; }
 .jk { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 13px; border: 2px dashed #8ab4f8; color: #8ab4f8; }
 .jk.on { background: #8ab4f8; border: 2px solid #8ab4f8; color: #111111; }
-.dig-jk { flex: none; white-space: nowrap; background: #8ab4f8; color: #111111; border-radius: 999px; padding: 2px 9px; font-size: 12px; font-weight: 700; }
-.dig-jk.won { background: #e8f0fe; color: #1a4fa8; }
+.dig-jk { flex: none; white-space: nowrap; color: #1a4fa8; font-size: 12px; font-weight: 700; }
+.dig-jk::before { content: "·"; color: var(--muted); margin-right: 8px; font-weight: 400; }
+.dig-jk.won { color: #1a4fa8; }
 .dig-close { align-self: flex-end; width: 36px; height: 36px; border-radius: 50%; border: 0; background: var(--tile); color: var(--ink); font-size: 16px; cursor: pointer; }
 .rc-a { margin: 0; display: flex; flex-direction: column; gap: 2px; font-size: 15px; font-weight: 600; border-radius: 12px; padding: 8px 12px; }
 .rc-a span { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
@@ -535,7 +536,7 @@ body.has-cta { padding-bottom: calc(170px + env(safe-area-inset-bottom, 0px)); }
 .dig-name { font-weight: 700; font-size: 16px; line-height: 1.25; }
 .dig-pitch { font-size: 13px; color: var(--muted); }
 .nw { white-space: nowrap; }
-.dig-meta { display: flex; flex-wrap: wrap; row-gap: 6px; align-items: center; column-gap: 8px; margin-top: 5px; font-size: 12px; font-weight: 600; color: var(--muted); }
+.dig-meta { display: flex; flex-wrap: nowrap; row-gap: 6px; align-items: center; column-gap: 8px; margin-top: 5px; font-size: 12px; font-weight: 600; color: var(--muted); }
 .dig-bar { width: 72px; height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; }
 .dig-bar i { display: block; height: 100%; background: var(--ink); border-radius: 2px; }
 .dig-go { flex: none; font-size: 22px; line-height: 1; color: var(--muted); }
@@ -603,8 +604,9 @@ body.has-cta { padding-bottom: calc(170px + env(safe-area-inset-bottom, 0px)); }
 @media (prefers-reduced-motion: reduce) { .sc-dot { animation: none; } }
 .dig-badge { display: inline-block; vertical-align: 2px; margin-left: 8px; background: #e0457b; color: #ffffff; border-radius: 999px; padding: 2px 9px; font-size: 11px; font-weight: 800; letter-spacing: 0.03em; text-transform: uppercase; }
 .dig-badge.dark { background: var(--ink); color: var(--surface); text-transform: none; letter-spacing: 0; font-size: 12px; }
-.dig-fresh { display: inline-flex; align-items: center; gap: 5px; color: #d0679a; font-weight: 700; }
+.dig-fresh { display: inline-flex; align-items: center; gap: 5px; color: #d0679a; font-family: var(--label); font-size: 12px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 1px; }
 .dig-fresh::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #e0457b; }
+@media (prefers-color-scheme: dark) { .dig-jk, .dig-jk.won { color: #8ab4f8; } }
 </style>
 </head>
 <body>
@@ -2472,9 +2474,10 @@ function digListView() {
     const b = $(`<button type="button" class="dig-tile${done ? " done" : ""}">
       <span class="dig-num k-${t.color}">${done ? "✓" : DIG_ICO}</span>
       <span class="dig-body">
+        ${digIsNewTopic(t) ? '<span class="dig-fresh">Nouveau</span>' : digFreshQ(t) ? `<span class="dig-fresh">+${digFreshQ(t)} question${digFreshQ(t) > 1 ? "s" : ""}</span>` : ""}
         <span class="dig-name">${esc(t.name)}</span>
         <span class="dig-pitch">${esc(t.pitch)}</span>
-        <span class="dig-meta">${digIsNewTopic(t) ? '<span class="dig-fresh">Nouveau</span>' : digFreshQ(t) ? `<span class="dig-fresh">+${digFreshQ(t)} question${digFreshQ(t) > 1 ? "s" : ""}</span>` : ""}${meta}${!done && !jokersFull() && ((profile.dig[t.id] || {}).jokerAt || 0) < total ? '<span class="dig-jk">+1 joker</span>' : ""}${(profile.jokerFrom || []).includes(t.id) ? '<span class="dig-jk won">Joker gagné</span>' : ""}</span>
+        <span class="dig-meta">${meta}${!done && !jokersFull() && ((profile.dig[t.id] || {}).jokerAt || 0) < total ? '<span class="dig-jk">+1 joker</span>' : ""}${(profile.jokerFrom || []).includes(t.id) ? '<span class="dig-jk won">Joker gagné</span>' : ""}</span>
       </span>
       <span class="dig-go" aria-hidden="true">›</span>
     </button>`);
