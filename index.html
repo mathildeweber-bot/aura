@@ -607,6 +607,10 @@ body.has-cta { padding-bottom: calc(170px + env(safe-area-inset-bottom, 0px)); }
 .dig-badge.dark { background: var(--ink); color: var(--surface); text-transform: none; letter-spacing: 0; font-size: 12px; }
 .dig-fresh { display: inline-flex; align-items: center; gap: 5px; color: #d0679a; font-family: var(--label); font-size: 12px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 1px; }
 .dig-fresh::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #e0457b; }
+.dig-fresh:not(.new) { color: #1f8a5b; }
+.dig-fresh:not(.new)::before { background: #2fb37a; }
+.dig-fresh.new { align-self: flex-start; width: max-content; background: #e0457b; color: #ffffff; padding: 2px 7px; border-radius: 999px; font-size: 11px; }
+.dig-fresh.new::before { display: none; }
 @media (prefers-color-scheme: dark) { .dig-jk, .dig-jk.won { color: #8ab4f8; } }
 .wk-legend .k-old { border: 2px dashed var(--muted); }
 .day-topics { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 10px 0 0; }
@@ -2580,7 +2584,7 @@ function digListView() {
     const b = $(`<button type="button" class="dig-tile${done ? " done" : ""}">
       <span class="dig-num k-${t.color}">${done ? "✓" : DIG_ICO}</span>
       <span class="dig-body">
-        ${digIsNewTopic(t) ? '<span class="dig-fresh">Nouveau</span>' : digFreshQ(t) ? `<span class="dig-fresh">+${digFreshQ(t)} question${digFreshQ(t) > 1 ? "s" : ""}</span>` : ""}
+        ${digIsNewTopic(t) ? '<span class="dig-fresh new">Nouveau</span>' : digFreshQ(t) ? `<span class="dig-fresh">+${digFreshQ(t)} question${digFreshQ(t) > 1 ? "s" : ""}</span>` : ""}
         <span class="dig-name">${esc(t.name)}</span>
         <span class="dig-pitch">${esc(t.pitch)}</span>
         <span class="dig-meta">${meta}${!done && !jokersFull() && ((profile.dig[t.id] || {}).jokerAt || 0) < total ? '<span class="dig-jk">+1 joker</span>' : ""}${(profile.jokerFrom || []).includes(t.id) ? '<span class="dig-jk won">Joker gagné</span>' : ""}</span>
