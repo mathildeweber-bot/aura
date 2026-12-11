@@ -619,6 +619,32 @@ body.has-cta { padding-bottom: calc(170px + env(safe-area-inset-bottom, 0px)); }
 .ps-card { position: relative; z-index: 70; }
 .ps-card .btn { min-height: 0; padding: 12px; font-size: 15px; }
 .fr-preview { display: flex; flex-direction: column; gap: 8px; }
+.lg-week { margin: -6px 0 2px; }
+.lg-label { margin: 6px 0 -2px; font-family: var(--label); font-weight: 700; font-size: 13px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+.lg-card { display: flex; align-items: center; gap: 12px; width: 100%; font: inherit; color: var(--ink); text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 14px 14px 14px 16px; cursor: pointer; }
+.lg-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.lg-main b { font-size: 17px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lg-main small { font-size: 14px; color: var(--muted); }
+.lg-rank { display: flex; flex-direction: column; align-items: flex-end; font-family: var(--display); font-size: 22px; line-height: 1.05; color: #d0679a; white-space: nowrap; }
+.lg-rank small { font-family: inherit; font-size: 13px; color: var(--muted); }
+.lg-chev { color: var(--muted); font-size: 20px; }
+.lg-add { justify-content: center; border-style: dashed; border-width: 1.5px; color: #d0679a; font-weight: 700; gap: 8px; }
+.lg-plus { font-size: 20px; line-height: 1; }
+.lg-hero { display: flex; flex-direction: column; gap: 10px; background: #fdeef4; color: #111111; border-radius: 20px; padding: 18px 16px 12px; }
+.lg-hero > b { font-size: 21px; line-height: 1.2; }
+.lg-hero > p { margin: 0 0 4px; font-size: 15px; color: #6b6a70; }
+.lg-hero .fr-link { color: #111111; }
+.lg-hero .lg-label { color: #6b6a70; }
+.lg-create { display: flex; flex-direction: column; gap: 10px; }
+.lg-lines { display: flex; flex-direction: column; gap: 8px; }
+.lg-lines:empty { display: none; }
+.lg-line { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; font: inherit; font-size: 15px; color: var(--ink); text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 11px 14px; cursor: pointer; }
+.lg-line span[aria-hidden] { color: var(--muted); font-size: 18px; }
+.lg-ups { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.lg-ups:empty { display: none; }
+.lg-up { animation: lgUp .5s ease both; }
+@keyframes lgUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.lg-palm { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; font: inherit; font-size: 15px; font-weight: 700; color: var(--on-pastel); background: rgba(255,255,255,.55); border: 0; border-radius: 999px; padding: 7px 14px; margin-top: 8px; cursor: pointer; }
 .fr-preview .fr-board { opacity: .9; }
 .menu-btn { width: auto !important; height: auto !important; border-radius: 999px !important; padding: 7px 12px; font: inherit; font-size: 13px; font-weight: 700; }
 .quick > .quick-btn:only-child { flex-direction: row; align-items: center; gap: 12px; }
@@ -650,7 +676,7 @@ body.has-cta { padding-bottom: calc(170px + env(safe-area-inset-bottom, 0px)); }
   <nav class="tabs" aria-label="Sections">
     <button type="button" class="tab" id="tabPlay" data-tab="play">Jouer</button>
     <button type="button" class="tab" id="tabDig" data-tab="dig"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg>Creuser</button>
-    <button type="button" class="tab" id="tabFriends" data-tab="friends"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0V4ZM8 6H5c0 2.5 1.3 4 3.2 4.3M16 6h3c0 2.5-1.3 4-3.2 4.3M12 13v4M8.5 20h7M10 17h4v3h-4z"/></svg>Palmarès</button>
+    <button type="button" class="tab" id="tabFriends" data-tab="friends"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0V4ZM8 6H5c0 2.5 1.3 4 3.2 4.3M16 6h3c0 2.5-1.3 4-3.2 4.3M12 13v4M8.5 20h7M10 17h4v3h-4z"/></svg>Ligues</button>
     <button type="button" class="tab" id="tabAura" data-tab="aura">Mon aura</button>
   </nav>
 
@@ -1759,7 +1785,7 @@ const RULES = [
   ["R", "Rattraper un jour", "300 aura par bonne réponse. Ta série ne change pas : seuls les jours joués le jour même la font grandir."],
   ["J", "Le joker", "Il protège ta série si tu rates un jour. Tu en gagnes un tous les 7 jours de série, ou en réussissant au moins la moitié d'un sujet de Creuse l'actu. 2 au maximum : au-delà, pas de joker en plus."],
   ["C", "Creuser", "300 aura par bonne réponse. 3 000 de bonus si tout est bon."],
-  ["1", "Le Palmarès", "Le classement de tous les joueurs, ou de tes groupes d'amis, du lundi au dimanche, remis à zéro chaque lundi. Il compte les questions du jour jouées le jour même et les sujets creusés cette semaine."],
+  ["1", "Les ligues", "Le classement de tes ligues entre amis, et le Palmarès de tous les joueurs, du lundi au dimanche, remis à zéro chaque lundi. Il compte les questions du jour jouées le jour même et les sujets creusés cette semaine."],
 ];
 function profileView() {
   const fmt = (n) => n.toLocaleString("fr-FR").replace(/\u202f/g, "\u00a0");
@@ -1909,6 +1935,7 @@ function introView() {
     acts.appendChild(row);
   }
   el.querySelector("#mine").replaceWith(mineView(true));
+  { const h = $(`<div class="lg-lines"></div>`); el.querySelector(".mine").after(h); lgHomeLine(h); }
   el.querySelectorAll(".mine-head .flame").forEach((b) => { b.style.cursor = "pointer"; b.onclick = showRules; });
   return el;
 }
@@ -2022,6 +2049,13 @@ function auraView() {
   </section>`);
   // Les questions passées vivent dans une sous-page, rangée par thème (23/11).
   el.querySelector("#openProfile").onclick = () => { auraSub = "profile"; render(); };
+  // Ma place au Palmarès de la semaine (11/12) : un toucher ouvre le classement de tous les joueurs.
+  if (profile.sbReady && sbSession) (async () => { try {
+    const m = lgMe((await lgLoad(false)).all); if (!m || !el.isConnected) return;
+    const b = $(`<button type="button" class="lg-palm">Palmarès : ${lgOrd(m.rank)} cette semaine<span aria-hidden="true">›</span></button>`);
+    b.onclick = () => { tab = "friends"; lgOpen = "all"; auraSub = null; track("ligue-ouverte", "mon-aura"); render(); };
+    el.querySelector(".streak-line").after(b);
+  } catch (e) {} })();
   if (!calMonth) { const base = played.length ? played[0].date : iso(new Date()); const [y, m] = base.split("-").map(Number); calMonth = { y, m: m - 1 }; }
   const grid = el.querySelector("#calGrid");
   el.querySelector("#calTitle").textContent = MONTHS[calMonth.m] + " " + calMonth.y;
@@ -2209,7 +2243,7 @@ function finishDay() {
   saveProfile();
   track(dayKey() === iso(new Date()) ? "partie-terminee" : "jour-rattrape", null, { bonnes_reponses: good, jour_meme: dayKey() === iso(new Date()) });
   phIdentify();
-  sbSync();
+  sbSyncing = sbSync();
 }
 
 // Pont entre le jour et Creuser (23/11) : carte du jour → sujet de Creuser lié.
@@ -2268,6 +2302,7 @@ function scoreView() {
     <div class="sc-chips">${state.first && onTime ? `<span class="sc-chip pink">${STAR}+1 jour de série</span>` : ""}${state.first && !onTime ? `<span class="sc-chip">Jour rattrapé</span>` : ""}${bonus ? `<span class="sc-chip pink">Palier ${state.milestone.m} jours : +${fmtN(bonus)}</span>` : ""}${!state.first ? `<span class="sc-chip">Déjà joué : pas d'aura en plus</span>` : ""}</div>
     ${state.first && !onTime ? `<p class="sc-note">Seuls les jours joués le jour même allongent ta série.</p>` : ""}
     ${state.first && totalAura() > state.aura + bonus ? `<div class="sc-total"><span class="sc-star">${STAR}</span><b id="scTotal">${fmtN(totalAura())}</b><small>au total</small></div>` : ""}
+    <div id="scoreLeague" class="lg-ups"></div>
     <div id="scoreWeek"></div>
     <div id="scorePseudo"></div>
     <div class="score-links"><button type="button" class="score-link" id="seeAnswers">Voir mes réponses</button></div>
@@ -2296,6 +2331,14 @@ function scoreView() {
     el.querySelector("#scorePseudo").replaceWith(box);
   } else el.querySelector("#scorePseudo").remove();
   if (good) setTimeout(confetti, 1050);
+  // Ligues (11/12) : « Tu passes 2e dans Les Potes », une fois le score du jour envoyé.
+  if (state.first && onTime && profile.sbReady && state.aura > 0) (async () => { try {
+    await sbSyncing; if (!(profile.sbSent || {})[iso(new Date())]) return;
+    const ups = lgRankUps(await lgLoad(true), Math.min(3000, state.aura));
+    const host = el.querySelector("#scoreLeague"); if (!host || !ups.length) return;
+    ups.forEach((t) => host.appendChild($(`<span class="sc-chip pink lg-up">${t}</span>`)));
+    track("ligue-rang-gagne", null, { nb: ups.length });
+  } catch (e) {} })();
   el.querySelector("#seeAnswers").onclick = () => { state.step = "recap"; render(); };
   // Aura totale (08/12) : le compteur monte de l'ancien total au nouveau.
   const tot = el.querySelector("#scTotal");
@@ -2417,14 +2460,7 @@ function weekLabel(d = new Date()) {
   return mon.getMonth() === sun.getMonth() ? `Semaine du ${mon.getDate()} au ${sun.getDate()} ${MONTHS[sun.getMonth()]}` : `Semaine du ${mon.getDate()} ${MONTHS[mon.getMonth()]} au ${sun.getDate()} ${MONTHS[sun.getMonth()]}`;
 }
 const inviteUrl = (code) => location.origin + location.pathname + "?g=" + code;
-async function shareInvite(g, btn) {
-  const url = g ? inviteUrl(g.code) : location.origin + location.pathname, text = g ? `Rejoins « ${g.name} » sur Aura : 3 questions par jour sur l'actu, et un classement entre nous.` : `Rejoins-moi sur Aura : 3 questions par jour sur l'actu, et un classement entre nous.`;
-  track("invitation-partagee", "classement");
-  if (navigator.share) { try { await navigator.share({ title: "Aura", text, url }); return; } catch (e) { if (e.name === "AbortError") return; } }
-  try { await navigator.clipboard.writeText(text + " " + url); btn.textContent = "Lien copié"; setTimeout(() => { btn.textContent = "Inviter des amis"; }, 2200); }
-  catch (e) { prompt("Copie ce lien et envoie-le :", url); }
-}
-let frToast = "";
+let frToast = "", sbSyncing = null;
 // Titres du Palmarès (26/11) : les 3 premiers qui ont de l'aura, et le dernier à partir de 4 joueurs. Seuls emojis autorisés dans l'app.
 function frTitle(rows, k) {
   if (k < 3 && rows[k].week_aura > 0) return ["Le GOAT 🐐", "Presque GOAT 🐑", "Le Bronzé 😎"][k];
@@ -2435,7 +2471,7 @@ function frTitle(rows, k) {
 const MEDAL = [["#f5c84c", "#b8891a"], ["#d9dde3", "#8a919c"], ["#e3a678", "#a8643a"]];
 const frMedal = (k) => `<span class="fr-medal" aria-label="${k + 1}"><svg viewBox="0 0 28 32" aria-hidden="true"><path d="M9 1l3 9M19 1l-3 9" stroke="${MEDAL[k][1]}" stroke-width="2.5" stroke-linecap="round" fill="none"/><circle cx="14" cy="20" r="10" fill="${MEDAL[k][0]}" stroke="${MEDAL[k][1]}" stroke-width="1.5"/></svg><b>${k + 1}</b></span>`;
 // Encourage à dépasser le joueur juste devant (ou à garder la 1re place) : jouer le jour, puis creuser.
-function frPush(rows) {
+function frPush(rows, kicker) {
   const k = rows.findIndex((r) => r.is_me);
   if (k < 0 || rows.length < 2) return null;
   const me = rows[k], o = k > 0 ? rows[k - 1] : rows[1];
@@ -2444,7 +2480,7 @@ function frPush(rows) {
   const goal = k > 0
     ? (gap === 0 ? `Tu es à égalité avec ${who}.` : `${who} a ${fmtN(gap)} aura d'avance sur toi.`)
     : (gap === 0 ? `Tu es en tête, à égalité avec ${who}.` : `Tu es en tête. ${who} est à ${fmtN(gap)} aura derrière toi.`);
-  const box = $(`<div class="dig-push fr-push"><span class="dig-push-kicker">${k > 0 ? "Grimpe dans le Palmarès" : "Garde ta place"}</span><p class="fr-goal">${goal}</p></div>`);
+  const box = $(`<div class="dig-push fr-push"><span class="dig-push-kicker">${k > 0 ? (kicker || "Grimpe dans le Palmarès") : "Garde ta place"}</span><p class="fr-goal">${goal}</p></div>`);
   if (!played) {
     const r = $(`<button type="button" class="dig-push-row"><span class="tile-ico" style="background:#fdeef4">▶</span><span><b>Joue les questions du jour</b><small>Jusqu'à ${fmtN(3 * GAIN)} aura aujourd'hui</small></span><span aria-hidden="true">›</span></button>`);
     r.onclick = () => { tab = "play"; render(); }; box.appendChild(r);
@@ -2456,14 +2492,59 @@ function frPush(rows) {
   return box;
 }
 
+// ---- Ligues (11/12, décision de Mathilde) ----
+// Les groupes deviennent des « ligues ». L'onglet s'appelle « Ligues » : en haut « Mes ligues » (une carte par ligue avec rang et écart),
+// puis le « Palmarès » de tous les joueurs. Un toucher ouvre le classement. Les fonctions Supabase ne changent pas (groups, palmares).
+let lgOpen = null, lgCreate = false, lgJoinOpen = false;
+let lgCache = null; // { at, leagues: [{ name, code, rows }], all: rows }
+const lgOrd = (n) => (n === 1 ? "1er" : n + "e");
+// Ma place dans un classement : rang, taille, joueur juste devant (ou juste derrière si je suis 1er).
+function lgMe(rows) {
+  const k = rows.findIndex((r) => r.is_me);
+  if (k < 0) return null;
+  const me = rows[k], o = k > 0 ? rows[k - 1] : rows[1];
+  return { k, rank: k + 1, size: rows.length, me, o, gap: o ? Math.abs(o.week_aura - me.week_aura) : 0 };
+}
+function lgLine(rows) {
+  const m = lgMe(rows);
+  if (!m) return "Pas encore classé cette semaine";
+  if (!m.o) return "Seul pour l'instant. Invite tes amis !";
+  const who = esc(m.o.pseudo);
+  if (m.gap === 0) return `À égalité avec ${who}`;
+  return m.k > 0 ? `À ${fmtN(m.gap)} aura de ${who}` : `Tu mènes de ${fmtN(m.gap)} aura`;
+}
+// Charge les ligues et le Palmarès (un appel par ligue). Gardé 1 minute pour l'accueil et Mon aura.
+async function lgLoad(fresh) {
+  if (!fresh && lgCache && Date.now() - lgCache.at < 60000) return lgCache;
+  const wk = iso(new Date());
+  const groups = await sb("groups?select=name,code&order=created_at");
+  const [all, ...lists] = await Promise.all([null, ...groups.map((g) => g.code)].map((c) => sb("rpc/palmares", { method: "POST", body: { group_code: c, week_start: wk } })));
+  lgCache = { at: Date.now(), leagues: groups.map((g, i) => ({ ...g, rows: lists[i] || [] })), all: all || [] };
+  return lgCache;
+}
+const lgCode = (txt) => { const s = (txt || "").trim(); const m = s.match(/[?&]g=([a-z0-9]{4,16})/i) || s.match(/^([a-z0-9]{4,16})$/i); return m ? m[1].toLowerCase() : null; };
+async function lgJoin(code) {
+  const name = await sb("rpc/join_group", { method: "POST", body: { group_code: code } });
+  profile.board = code; saveProfile(); lgCache = null; lgOpen = code;
+  frToast = `Bienvenue dans la ligue « ${name} » !`; track("ligue-rejointe", "ligues");
+}
+async function shareInvite(g, btn) {
+  const label = btn.textContent;
+  const url = g ? inviteUrl(g.code) : location.origin + location.pathname, text = g ? `Rejoins ma ligue « ${g.name} » sur Aura : 3 questions par jour sur l'actu, et un classement entre nous.` : `Rejoins-moi sur Aura : 3 questions par jour sur l'actu, et un classement entre nous.`;
+  track("invitation-partagee", g ? "ligue" : "palmares");
+  if (navigator.share) { try { await navigator.share({ title: "Aura", text, url }); return; } catch (e) { if (e.name === "AbortError") return; } }
+  try { await navigator.clipboard.writeText(text + " " + url); btn.textContent = "Lien copié"; setTimeout(() => { btn.textContent = label; }, 2200); }
+  catch (e) { prompt("Copie ce lien et envoie-le :", url); }
+}
+
 function friendsView() {
-  const el = $(`<section class="fr-page"><h1 class="dig-title">Palmarès</h1></section>`);
+  const el = $(`<section class="fr-page"><h1 class="dig-title">Ligues</h1></section>`);
   const err = (box, msg) => { let p = box.querySelector(".fr-err"); if (!p) { p = $(`<p class="fr-err" role="alert"></p>`); box.appendChild(p); } p.textContent = msg; };
   // 1. Pas encore de pseudo
   if (!profile.sbReady) {
     const box = $(`<div class="fr-page">
-      <p class="fr-lead">${profile.pendingJoin ? "Choisis un pseudo pour rejoindre le groupe de tes amis." : "Choisis un pseudo pour entrer dans le Palmarès. Les autres joueurs verront ton pseudo et ton aura de la semaine."}</p>
-      <div class="fr-preview" hidden><p class="fr-week">Cette semaine, tous les joueurs</p><ol class="fr-board"></ol></div>
+      <p class="fr-lead">${profile.pendingJoin ? "Choisis un pseudo pour rejoindre la ligue de tes amis." : "Choisis un pseudo pour créer ta ligue et entrer dans le Palmarès. Les autres joueurs verront ton pseudo et ton aura de la semaine."}</p>
+      <div class="fr-preview" hidden><p class="fr-week">Palmarès de la semaine</p><ol class="fr-board"></ol></div>
       <input class="fr-input" id="frPseudo" maxlength="20" autocomplete="nickname" placeholder="Ton pseudo" aria-label="Ton pseudo">
       <button class="btn btn-play" type="button" id="frGo">Valider</button>
     </div>`);
@@ -2485,45 +2566,149 @@ function friendsView() {
   el.appendChild(body);
   (async () => {
     try {
-      // Lien d'invitation en attente : on rejoint le groupe d'abord.
+      // Lien d'invitation en attente : on rejoint la ligue d'abord.
       if (profile.pendingJoin) {
         const code = profile.pendingJoin; profile.pendingJoin = null; saveProfile();
-        try { const name = await sb("rpc/join_group", { method: "POST", body: { group_code: code } }); profile.board = code; saveProfile(); frToast = `Bienvenue dans « ${name} » !`; track("groupe-rejoint", "classement"); }
+        try { await lgJoin(code); }
         catch (e) { frToast = ""; body.prepend($(`<p class="fr-err" role="alert">${esc(sbMsg(e))}</p>`)); }
       }
-      const groups = await sb("groups?select=name,code&order=created_at");
+      const data = await lgLoad(false);
+      if (tab !== "friends" || !el.isConnected) return;
       body.querySelector(".fr-note").remove();
       if (frToast) { body.appendChild($(`<p class="fr-toast">${esc(frToast)}</p>`)); frToast = ""; }
-      // 2. Le Palmarès : tous les joueurs par défaut, les groupes en filtre (décision du 26/11).
-      const g = groups.find((x) => x.code === profile.board) || null;
-      if (groups.length) {
-        const chips = $(`<div class="fr-chips"></div>`);
-        [{ name: "Tous", code: "all" }, ...groups].forEach((x) => { const on = g ? x.code === g.code : x.code === "all"; const c = $(`<button type="button" class="fr-chip${on ? " on" : ""}">${esc(x.name)}</button>`); c.onclick = () => { profile.board = x.code; saveProfile(); render(false); }; chips.appendChild(c); });
-        body.appendChild(chips);
-      }
-      body.appendChild($(`<p class="fr-group">${g ? esc(g.name) : "Tous les joueurs"}</p>`));
-      body.appendChild($(`<p class="fr-week">${weekLabel()}</p>`));
-      const rows = await sb("rpc/palmares", { method: "POST", body: { group_code: g ? g.code : null, week_start: iso(new Date()) } });
-      const ol = $(`<ol class="fr-board"></ol>`);
-      let prev = -1;
-      rows.forEach((r, k) => {
-        if (k >= 10 && !r.is_me) return;
-        if (k > prev + 1) ol.appendChild($(`<li class="fr-gap" aria-hidden="true">…</li>`));
-        prev = k;
-        ol.appendChild($(`<li class="fr-row${r.is_me ? " me" : ""}"><span class="fr-rank">${r.week_aura > 0 && k < 3 ? frMedal(k) : k + 1}</span><span class="fr-name">${esc(r.pseudo)}${r.is_me ? "<small>toi</small>" : ""}${frTitle(rows, k) ? `<em class="fr-title">${frTitle(rows, k)}</em>` : ""}</span>${r.streak > 0 ? `<button type="button" class="fr-streak" aria-label="${daysTxt(r.streak)} de série" data-n="${r.streak}">${STAR}${r.streak}</button>` : ""}<span class="fr-aura">${fmtN(r.week_aura)}</span></li>`));
-      });
-      body.appendChild(ol);
-      ol.querySelectorAll(".fr-streak").forEach((b) => { b.onclick = () => { const old = body.querySelector(".fr-bubble"); if (old) old.remove(); const n = Number(b.dataset.n); const t = $(`<p class="fr-bubble" role="status">${STAR}${daysTxt(n)} de série</p>`); b.closest(".fr-row").after(t); setTimeout(() => t.remove(), 2500); }; });
-      if (rows.length < 2) body.appendChild($(`<p class="fr-note">Personne d'autre pour l'instant. Invite tes amis !</p>`));
-      const push = frPush(rows); if (push) body.appendChild(push);
-      body.appendChild($(`<p class="fr-note">Ce qui compte : les questions du jour jouées le jour même, et les sujets creusés cette semaine.<br>Tout repart à zéro lundi.</p>`));
-      const inv = $(`<button class="btn btn-play" type="button">Inviter des amis</button>`); inv.onclick = () => shareInvite(g, inv); if (tab === "friends") setCta(inv);
-      const more = $(`<button type="button" class="fr-link">${groups.length ? "Créer un autre groupe" : "Créer un groupe entre amis"}</button>`);
-      more.onclick = () => { const v = (prompt("Nom du groupe :") || "").trim(); if (v.length < 2) return; sb("rpc/create_group", { method: "POST", body: { group_name: v } }).then((code) => { profile.board = code; saveProfile(); track("groupe-cree", "classement"); frToast = "Groupe créé. Invite tes amis avec le lien."; render(false); }).catch((e) => alert(sbMsg(e))); };
-      body.appendChild(more);
+      const lg = lgOpen === "all" ? { name: "Palmarès", code: null, rows: data.all } : data.leagues.find((x) => x.code === lgOpen);
+      if (lgOpen && lg) lgBoard(el, body, lg);
+      else { lgOpen = null; lgHome(body, data); }
     } catch (e) { body.innerHTML = ""; body.appendChild($(`<p class="fr-err" role="alert">${esc(sbMsg(e))}</p>`)); const again = $(`<button type="button" class="fr-link">Réessayer</button>`); again.onclick = () => render(false); body.appendChild(again); }
   })();
   return el;
+}
+
+// Accueil de l'onglet : mes ligues, puis le Palmarès.
+function lgHome(body, data) {
+  body.appendChild($(`<p class="fr-week lg-week">${weekLabel()}</p>`));
+  const card = (x, extra) => {
+    const m = lgMe(x.rows);
+    const b = $(`<button type="button" class="lg-card${extra || ""}"><span class="lg-main"><b>${esc(x.name)}</b><small>${lgLine(x.rows)}</small></span><span class="lg-rank">${m ? `${lgOrd(m.rank)}<small>sur ${m.size}</small>` : ""}</span><span class="lg-chev" aria-hidden="true">›</span></button>`);
+    b.onclick = () => { lgOpen = x.code || "all"; if (x.code) { profile.board = x.code; saveProfile(); } track("ligue-ouverte", x.code ? "ligue" : "palmares"); render(); };
+    return b;
+  };
+  const createForm = () => {
+    const f = $(`<div class="lg-create">
+      <label class="lg-label" for="lgName">Nom de ta ligue</label>
+      <input class="fr-input" id="lgName" maxlength="30" placeholder="Par exemple : Les Potes">
+      <button class="btn btn-play" type="button">Créer la ligue</button>
+      <button type="button" class="fr-link">Annuler</button>
+    </div>`);
+    const inp = f.querySelector("input");
+    f.querySelector(".fr-link").onclick = () => { lgCreate = false; render(false); };
+    f.querySelector(".btn").onclick = async (ev) => {
+      const v = inp.value.trim(); const old = f.querySelector(".fr-err"); if (old) old.remove();
+      if (v.length < 2) { f.appendChild($(`<p class="fr-err" role="alert">Le nom doit faire au moins 2 caractères.</p>`)); return; }
+      ev.target.disabled = true; ev.target.textContent = "Un instant…";
+      try { const code = await sb("rpc/create_group", { method: "POST", body: { group_name: v } }); profile.board = code; saveProfile(); lgCache = null; lgOpen = code; lgCreate = false; track("ligue-creee", "ligues"); frToast = "Ligue créée. Invite tes amis avec le lien."; render(false); }
+      catch (e) { ev.target.disabled = false; ev.target.textContent = "Créer la ligue"; f.appendChild($(`<p class="fr-err" role="alert">${esc(sbMsg(e))}</p>`)); }
+    };
+    setTimeout(() => inp.focus(), 50);
+    return f;
+  };
+  const joinForm = () => {
+    const f = $(`<div class="lg-create">
+      <label class="lg-label" for="lgLink">Colle le lien reçu</label>
+      <input class="fr-input" id="lgLink" placeholder="Le lien de ton invitation" autocomplete="off">
+      <button class="btn btn-play" type="button">Rejoindre la ligue</button>
+      <button type="button" class="fr-link">Annuler</button>
+    </div>`);
+    const inp = f.querySelector("input");
+    f.querySelector(".fr-link").onclick = () => { lgJoinOpen = false; render(false); };
+    f.querySelector(".btn").onclick = async (ev) => {
+      const code = lgCode(inp.value); const old = f.querySelector(".fr-err"); if (old) old.remove();
+      if (!code) { f.appendChild($(`<p class="fr-err" role="alert">Ce lien ne ressemble pas à une invitation Aura.</p>`)); return; }
+      ev.target.disabled = true; ev.target.textContent = "Un instant…";
+      try { await lgJoin(code); lgJoinOpen = false; render(false); }
+      catch (e) { ev.target.disabled = false; ev.target.textContent = "Rejoindre la ligue"; f.appendChild($(`<p class="fr-err" role="alert">${esc(sbMsg(e))}</p>`)); }
+    };
+    setTimeout(() => inp.focus(), 50);
+    return f;
+  };
+  if (data.leagues.length) {
+    body.appendChild($(`<p class="lg-label">Mes ligues</p>`));
+    data.leagues.forEach((x) => body.appendChild(card(x)));
+    if (lgCreate) body.appendChild(createForm());
+    else { const add = $(`<button type="button" class="lg-card lg-add"><span class="lg-plus" aria-hidden="true">+</span>Créer une ligue</button>`); add.onclick = () => { lgCreate = true; render(false); }; body.appendChild(add); }
+  } else {
+    // Sans ligue : une grande carte, un seul bouton.
+    const hero = $(`<div class="lg-hero">
+      <b>Crée ta ligue et défie tes amis cette semaine</b>
+      <p>Un lien à partager, un classement rien qu'à vous. Tout repart à zéro lundi.</p>
+    </div>`);
+    if (lgCreate) hero.appendChild(createForm());
+    else if (lgJoinOpen) hero.appendChild(joinForm());
+    else {
+      const go = $(`<button class="btn btn-play" type="button">Créer ma ligue</button>`); go.onclick = () => { lgCreate = true; render(false); };
+      const inv = $(`<button type="button" class="fr-link">J'ai reçu une invitation</button>`); inv.onclick = () => { lgJoinOpen = true; render(false); };
+      hero.append(go, inv);
+    }
+    body.appendChild(hero);
+  }
+  body.appendChild($(`<p class="lg-label">Palmarès</p>`));
+  body.appendChild(card({ name: "Tous les joueurs", code: null, rows: data.all }, " lg-all"));
+  body.appendChild($(`<p class="fr-note">Ce qui compte : les questions du jour jouées le jour même, et les sujets creusés cette semaine.<br>Tout repart à zéro lundi.</p>`));
+}
+
+// Classement d'une ligue (ou du Palmarès).
+function lgBoard(el, body, lg) {
+  const back = $(`<button type="button" class="dig-back">‹ Ligues</button>`);
+  back.onclick = () => { lgOpen = null; render(); };
+  el.insertBefore(back, el.firstChild);
+  el.querySelector(".dig-title").textContent = lg.code ? lg.name : "Palmarès";
+  body.appendChild($(`<p class="fr-week lg-week">${lg.code ? "Ta ligue · " : "Tous les joueurs · "}${weekLabel()}</p>`));
+  const rows = lg.rows;
+  const ol = $(`<ol class="fr-board"></ol>`);
+  let prev = -1;
+  rows.forEach((r, k) => {
+    if (k >= 10 && !r.is_me) return;
+    if (k > prev + 1) ol.appendChild($(`<li class="fr-gap" aria-hidden="true">…</li>`));
+    prev = k;
+    ol.appendChild($(`<li class="fr-row${r.is_me ? " me" : ""}"><span class="fr-rank">${r.week_aura > 0 && k < 3 ? frMedal(k) : k + 1}</span><span class="fr-name">${esc(r.pseudo)}${r.is_me ? "<small>toi</small>" : ""}${frTitle(rows, k) ? `<em class="fr-title">${frTitle(rows, k)}</em>` : ""}</span>${r.streak > 0 ? `<button type="button" class="fr-streak" aria-label="${daysTxt(r.streak)} de série" data-n="${r.streak}">${STAR}${r.streak}</button>` : ""}<span class="fr-aura">${fmtN(r.week_aura)}</span></li>`));
+  });
+  body.appendChild(ol);
+  ol.querySelectorAll(".fr-streak").forEach((b) => { b.onclick = () => { const old = body.querySelector(".fr-bubble"); if (old) old.remove(); const n = Number(b.dataset.n); const t = $(`<p class="fr-bubble" role="status">${STAR}${daysTxt(n)} de série</p>`); b.closest(".fr-row").after(t); setTimeout(() => t.remove(), 2500); }; });
+  if (rows.length < 2) body.appendChild($(`<p class="fr-note">Personne d'autre pour l'instant. Invite tes amis !</p>`));
+  const push = frPush(rows, lg.code ? "Grimpe dans ta ligue" : "Grimpe dans le Palmarès"); if (push) body.appendChild(push);
+  body.appendChild($(`<p class="fr-note">Ce qui compte : les questions du jour jouées le jour même, et les sujets creusés cette semaine.<br>Tout repart à zéro lundi.</p>`));
+  const inv = $(`<button class="btn btn-play" type="button">${lg.code ? "Inviter dans la ligue" : "Inviter des amis"}</button>`); inv.onclick = () => shareInvite(lg.code ? lg : null, inv); if (tab === "friends") setCta(inv);
+}
+
+// Accueil (sous « Ta semaine ») : « Les Potes : tu es 2e ». Un toucher ouvre la ligue.
+function lgHomeLine(host) {
+  if (!profile.sbReady || !sbSession) return;
+  (async () => { try {
+    const data = await lgLoad(false);
+    const ls = data.leagues.filter((x) => lgMe(x.rows)).slice(0, 2);
+    if (!ls.length || !host.isConnected) return;
+    ls.forEach((x) => {
+      const m = lgMe(x.rows);
+      const b = $(`<button type="button" class="lg-line"><span><b>${esc(x.name)}</b> : tu es ${lgOrd(m.rank)}${m.size > 1 ? ` sur ${m.size}` : ""}</span><span aria-hidden="true">›</span></button>`);
+      b.onclick = () => { tab = "friends"; lgOpen = x.code; profile.board = x.code; saveProfile(); track("ligue-ouverte", "accueil"); render(); };
+      host.appendChild(b);
+    });
+  } catch (e) {} })();
+}
+
+// Fin de partie : « Tu passes 2e dans Les Potes » quand le score du jour fait monter.
+// Rang d'avant = rang avec l'aura de la semaine sans le score du jour (égalités comptées en ma faveur, pour ne rien annoncer à tort).
+function lgRankUps(data, dayAura) {
+  const out = [];
+  const check = (name, rows) => {
+    const m = lgMe(rows); if (!m || dayAura <= 0) return;
+    const before = m.me.week_aura - dayAura;
+    const oldRank = 1 + rows.filter((r) => !r.is_me && r.week_aura > before).length;
+    if (m.rank < oldRank) out.push(name === null ? `Tu passes ${lgOrd(m.rank)} au Palmarès` : `Tu passes ${lgOrd(m.rank)} dans ${esc(name)}`);
+  };
+  data.leagues.forEach((x) => check(x.name, x.rows));
+  if (!out.length) check(null, data.all);
+  return out.slice(0, 2);
 }
 
 // ---- Onglet Creuser ----
@@ -2740,7 +2925,7 @@ function digEndView() {
 }
 
 document.getElementById("auraPill").onclick = () => { closeSheet(); tab = "aura"; auraSub = null; pastFrom = null; render(); window.scrollTo(0, 0); }; document.getElementById("auraPill").style.cursor = "pointer";
-document.querySelectorAll(".tab").forEach((b) => { b.onclick = () => { tab = b.dataset.tab; auraSub = null; pastFrom = null; if (tab === "dig") dig.step = "list"; render(); }; });
+document.querySelectorAll(".tab").forEach((b) => { b.onclick = () => { tab = b.dataset.tab; auraSub = null; pastFrom = null; if (tab === "dig") dig.step = "list"; if (tab === "friends") { lgOpen = null; lgCreate = false; lgJoinOpen = false; lgCache = null; } render(); }; });
 document.getElementById("quit").onclick = () => { closeSheet(); if (tab === "dig") { dig.step = "home"; render(); } else reset(); };
 // Un seul bouton : « Jouer le [jour] » lance directement les questions, sans repasser par l'accueil (23/11).
 let pendingStart = null;
@@ -2761,7 +2946,7 @@ applyJokers();
 reset();
 // Lien d'invitation (?g=code) : on le garde, on nettoie l'adresse, et on ouvre le Classement.
 { const g = new URLSearchParams(location.search).get("g");
-  if (g && /^[a-z0-9]{4,16}$/i.test(g)) { profile.pendingJoin = g.toLowerCase(); saveProfile(); history.replaceState(null, "", location.pathname + location.hash); tab = "friends"; render(); } }
+  if (g && /^[a-z0-9]{4,16}$/i.test(g)) { profile.pendingJoin = g.toLowerCase(); saveProfile(); history.replaceState(null, "", location.pathname + location.hash); tab = "friends"; lgOpen = null; render(); } }
 sbSync();
 // Palmarès de la semaine passée (26/11) : le lundi (ou à la 1re ouverture de la semaine), une seule fois.
 async function showPalmares() {
