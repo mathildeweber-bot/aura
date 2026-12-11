@@ -615,7 +615,7 @@ body.has-cta { padding-bottom: calc(170px + env(safe-area-inset-bottom, 0px)); }
 .wk-legend .k-old { border: 2px dashed var(--muted); }
 .day-topics { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 10px 0 0; }
 .day-topics span { background: rgba(255,255,255,.7); color: #111111; border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 700; }
-.day-topics b { margin-left: auto; font-size: 13px; color: var(--on-pastel); }
+.day-topics b { font-size: 13px; color: var(--on-pastel); }
 .ps-card { position: relative; z-index: 70; }
 .ps-card .btn { min-height: 0; padding: 12px; font-size: 15px; }
 .fr-preview { display: flex; flex-direction: column; gap: 8px; }
@@ -1869,7 +1869,7 @@ function introView() {
       <p class="eyebrow"><b>${when}</b></p>
       <h1 class="hook">${done ? (todo ? "Validé ✓" : '<span class="ok-ico" aria-hidden="true">✓</span>On aura tout vu.') : isToday ? "3 questions. 0 excuse." : "Un jour à rattraper"}</h1>
       <p class="question">${done ? (todo ? `Il te reste ${todos.length > 1 ? todos.length + " jours" : "1 jour"} à rattraper.` : oldOpen ? "Tu es à jour. Les jours d'avant ton arrivée se rattrapent aussi : touche-les dans ta semaine." : "Tu es à jour, tous les jours sont faits. Reviens demain pour 3 nouvelles questions.") : isToday ? "Sur notre époque." : "300 aura par bonne réponse. Ta série ne change pas."}</p>
-      ${done ? "" : `<p class="day-topics">${topics.map((t) => `<span>${esc(t)}</span>`).join("")}<b>${isToday ? "Jusqu'à 3 000 aura" : "Jusqu'à 900 aura"}</b></p>`}
+      ${done ? "" : `<p class="day-topics"><b>${isToday ? "Jusqu'à 3 000 aura" : "Jusqu'à 900 aura"}</b></p>`}
     </div>
     <div class="mine" id="mine"></div>
     <div class="actions"></div>
