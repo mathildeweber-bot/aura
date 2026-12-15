@@ -664,6 +664,46 @@ body.has-cta { padding-bottom: calc(170px + env(safe-area-inset-bottom, 0px)); }
 .quick > .quick-btn:only-child { flex-direction: row; align-items: center; gap: 12px; }
 @media (prefers-color-scheme: dark) { .ans.picked { background: rgba(224,69,123,.18); color: var(--ink); } }
 .eclat-next { margin: 2px 0 0; font-size: 14px; color: #111111; background: #ffffff; border-radius: 999px; padding: 6px 14px; }
+/* Battles (15/12) */
+.bt { position: fixed; inset: 0; z-index: 90; background: var(--bg); color: var(--ink); display: flex; flex-direction: column; padding: calc(14px + env(safe-area-inset-top, 0px)) 20px calc(20px + env(safe-area-inset-bottom, 0px)); overflow-y: auto; max-width: 520px; margin: 0 auto; }
+body.bt-open { overflow: hidden; }
+body.bt-open .tabs, body.bt-open #cta { display: none; }
+.bt-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-weight: 700; min-height: 36px; }
+.bt-x { font: inherit; font-size: 28px; line-height: 1; background: none; border: 0; color: var(--muted); cursor: pointer; padding: 2px 8px 2px 0; }
+.bt-n { font-variant-numeric: tabular-nums; color: var(--muted); }
+.bt-pts { background: var(--ink); color: var(--bg); border-radius: 999px; padding: 5px 12px; font-size: 14px; font-variant-numeric: tabular-nums; }
+.bt-timer { height: 8px; background: var(--tile); border-radius: 999px; overflow: hidden; margin: 12px 0 22px; }
+.bt-timer i { display: block; height: 100%; background: #e0457b; transform-origin: left; }
+.bt-cat { display: inline-block; font-family: var(--label); font-weight: 700; font-size: 12px; letter-spacing: 0.05em; text-transform: uppercase; color: #d0679a; margin-bottom: 8px; }
+.bt-text { font-size: 22px; font-weight: 700; line-height: 1.3; margin: 0 0 20px; }
+.bt-opts { display: flex; flex-direction: column; gap: 10px; }
+.bt-opt { width: 100%; text-align: left; cursor: pointer; }
+.bt-late { margin: 14px 0 0; color: var(--bad); font-weight: 700; }
+.bt-mid { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 12px; padding: 10px 0 20px; }
+.bt-kicker { margin: 0; font-family: var(--label); font-weight: 700; font-size: 13px; letter-spacing: 0.05em; text-transform: uppercase; color: #d0679a; }
+.bt-big { margin: 0; font-family: var(--display); font-size: 38px; line-height: 1.05; text-transform: uppercase; }
+.bt-lead { margin: 0; font-size: 17px; line-height: 1.45; }
+.bt-small { margin: 0; font-size: 14px; color: var(--muted); }
+.bt-vs { display: flex; gap: 12px; justify-content: center; width: 100%; }
+.bt-side { flex: 1; max-width: 160px; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 12px 8px; border-radius: 18px; background: var(--tile); }
+.bt-side b { font-family: var(--display); font-size: 30px; line-height: 1.1; }
+.bt-side small { font-size: 13px; color: var(--muted); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bt-side.top { background: #fdeef4; color: #111111; box-shadow: inset 0 0 0 2px #e0457b; }
+.bt-side.top small { color: #6b6a70; }
+.bt-aura { margin: 4px 0 0; background: #e0457b; color: #ffffff; border-radius: 999px; padding: 6px 16px; font-weight: 700; }
+.bt-res { justify-content: flex-start; }
+.bt-recap { width: 100%; display: flex; flex-direction: column; gap: 8px; text-align: left; margin: 8px 0 0; padding: 0; list-style: none; }
+.bt-recap li { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; font-size: 14px; line-height: 1.35; }
+.bt-recap small { display: block; margin-top: 3px; font-weight: 700; color: var(--good); }
+.bt-marks { float: right; display: flex; gap: 8px; margin-left: 10px; font-weight: 700; }
+.bt-ok { color: var(--good); } .bt-ko { color: var(--bad); }
+.bt-actions { display: flex; flex-direction: column; gap: 6px; width: 100%; }
+.bt-actions .fr-link { align-self: center; }
+.bt-sec { display: flex; flex-direction: column; gap: 10px; margin-bottom: 8px; }
+.bt-lists { display: flex; flex-direction: column; gap: 10px; }
+.bt-lists:empty { display: none; }
+.bt-go { font-weight: 700; color: #d0679a; white-space: nowrap; }
+.bt-line b { color: #d0679a; }
 </style>
 </head>
 <body>
@@ -2122,7 +2162,7 @@ function introView() {
     acts.appendChild(row);
   }
   el.querySelector("#mine").replaceWith(mineView(true));
-  { const h = $(`<div class="lg-lines"></div>`); el.querySelector(".mine").after(h); lgHomeLine(h); }
+  { const h = $(`<div class="lg-lines"></div>`); el.querySelector(".mine").after(h); lgHomeLine(h); btHomeLine(h); }
   el.querySelectorAll(".mine-head .flame").forEach((b) => { b.style.cursor = "pointer"; b.onclick = showRules; });
   return el;
 }
@@ -2730,7 +2770,7 @@ function friendsView() {
   // 1. Pas encore de pseudo
   if (!profile.sbReady) {
     const box = $(`<div class="fr-page">
-      <p class="fr-lead">${profile.pendingJoin ? "Choisis un pseudo pour rejoindre la ligue de tes amis." : "Choisis un pseudo pour créer ta ligue et entrer dans le Palmarès. Les autres joueurs verront ton pseudo et ton aura de la semaine."}</p>
+      <p class="fr-lead">${profile.pendingBattle ? "Choisis un pseudo pour relever le défi." : profile.pendingJoin ? "Choisis un pseudo pour rejoindre la ligue de tes amis." : "Choisis un pseudo pour créer ta ligue et entrer dans le Palmarès. Les autres joueurs verront ton pseudo et ton aura de la semaine."}</p>
       <div class="fr-preview" hidden><p class="fr-week">Palmarès de la semaine</p><ol class="fr-board"></ol></div>
       <input class="fr-input" id="frPseudo" maxlength="20" autocomplete="nickname" placeholder="Ton pseudo" aria-label="Ton pseudo">
       <button class="btn btn-play" type="button" id="frGo">Valider</button>
@@ -2765,10 +2805,217 @@ function friendsView() {
       if (frToast) { body.appendChild($(`<p class="fr-toast">${esc(frToast)}</p>`)); frToast = ""; }
       const lg = lgOpen === "all" ? { name: "Palmarès", code: null, rows: data.all } : data.leagues.find((x) => x.code === lgOpen);
       if (lgOpen && lg) lgBoard(el, body, lg);
-      else { lgOpen = null; lgHome(body, data); }
+      else { lgOpen = null; btSection(body); lgHome(body, data); }
+      if (profile.pendingBattle) { const code = profile.pendingBattle; profile.pendingBattle = null; saveProfile(); btOpenCode(code); }
     } catch (e) { body.innerHTML = ""; body.appendChild($(`<p class="fr-err" role="alert">${esc(sbMsg(e))}</p>`)); const again = $(`<button type="button" class="fr-link">Réessayer</button>`); again.onclick = () => render(false); body.appendChild(again); }
   })();
   return el;
+}
+
+// ---- Battles (15/12) ----
+// À 2, par lien. 7 questions d'actu, 15 secondes chacune. Celui qui lance joue d'abord, puis envoie le lien.
+// 100 points par bonne réponse, + jusqu'à 50 selon la rapidité. Aura (calculée par Supabase) : 1 000 victoire, 500 égalité, 200 défaite, 3 battles par jour.
+// Serveur : supabase/05-battles.sql. Questions : battle/questions.json, injectées par battle/injecter.py (la bonne réponse est la 1re, l'app mélange).
+const BATTLE = /*BATTLE*/[{"id": "b001", "date": "2026-12-09", "cat": "Mode", "q": "La robe la plus chère de l'histoire vient d'être vendue. Elle était à…", "options": ["Lady Diana", "Marilyn Monroe", "Beyoncé", "Grace Kelly"]}, {"id": "b002", "date": "2026-12-10", "cat": "Finance", "q": "De retour chez Nvidia, Jensen Huang accepte un salaire de…", "options": ["1 $ par an", "0 $", "1 $ par jour", "1 million $"]}, {"id": "b003", "date": "2026-12-09", "cat": "Cinéma", "q": "Le 16 décembre sort au cinéma le dernier volet de quelle saga ?", "options": ["Dune", "Avatar", "Matrix", "Star Wars"]}, {"id": "b004", "date": "2026-12-14", "cat": "Réseaux", "q": "Sur les réseaux, un « rêve niche », c'est…", "options": ["Un petit souhait très précis", "Un rêve fait pendant la sieste", "Un rêve vu par 1 seul abonné", "Une appli qui analyse les rêves"]}, {"id": "b005", "date": "2026-12-09", "cat": "Réseaux", "q": "1er réseau puni par l'Australie pour avoir laissé entrer des moins de 16 ans :", "options": ["TikTok", "Instagram", "Snapchat", "YouTube"]}, {"id": "b006", "date": "2026-12-15", "cat": "Tendance", "q": "Nouvelle mode chez les hôtes : faire dîner ses invités…", "options": ["En chaussettes", "Debout", "Dans le noir", "Sans fourchette"]}, {"id": "b007", "date": "2026-12-09", "cat": "Écologie", "q": "Record de coût des catastrophes naturelles en France en 2026. Surtout à cause de…", "options": ["La sécheresse", "Les tempêtes", "Les inondations", "La grêle"]}, {"id": "b008", "date": "2026-12-09", "cat": "Politique", "q": "Alexandria Ocasio-Cortez a fait son choix pour 2028. Elle vise…", "options": ["Le Sénat", "La Maison-Blanche", "La mairie de New York", "Rien, elle arrête"]}, {"id": "b009", "date": "2026-12-09", "cat": "Art", "q": "Thomas Jolly, l'homme de la cérémonie des JO, a mis la fièvre disco dans quel musée ?", "options": ["Orsay", "Le Louvre", "Beaubourg", "Le Grand Palais"]}, {"id": "b010", "date": "2026-12-15", "cat": "Société", "q": "Le ticket de métro parisien en carton prend sa retraite. Il avait…", "options": ["126 ans", "26 ans", "76 ans", "226 ans"]}, {"id": "b011", "date": "2026-12-14", "cat": "Sport", "q": "Frédéric Vasseur quitte la direction de quelle écurie de F1 ?", "options": ["Ferrari", "Red Bull", "Alpine", "McLaren"]}, {"id": "b012", "date": "2026-12-14", "cat": "Économie", "q": "Bonne nouvelle à la pompe : le litre de diesel repasse sous…", "options": ["2 €", "1 €", "1,50 €", "2,50 €"]}, {"id": "b013", "date": "2026-12-15", "cat": "Sport", "q": "Championne olympique à Paris, Imane Khelif remonte sur le ring. Son sport ?", "options": ["La boxe", "Le judo", "La lutte", "Le taekwondo"]}, {"id": "b014", "date": "2026-12-09", "cat": "Écologie", "q": "Combien de personnes ont vécu leur mois de novembre le plus chaud jamais mesuré ?", "options": ["1 milliard", "1 million", "10 millions", "100 000"]}, {"id": "b015", "date": "2026-12-09", "cat": "Écologie", "q": "Ce mois de novembre record, c'est surtout la faute de…", "options": ["El Niño", "La pleine lune", "Un volcan islandais", "Les tempêtes solaires"]}, {"id": "b016", "date": "2026-12-01", "cat": "Finance", "q": "Plus grande entrée en Bourse de l'histoire de l'Afrique : une raffinerie de quel pays ?", "options": ["Le Nigeria", "L'Afrique du Sud", "Le Maroc", "L'Égypte"]}, {"id": "b017", "date": "2026-12-09", "cat": "Monde", "q": "Un sous-marin britannique vient de passer combien de jours sous l'eau, d'affilée ?", "options": ["217 jours", "17 jours", "70 jours", "700 jours"]}, {"id": "b018", "date": "2026-12-09", "cat": "Société", "q": "Record pulvérisé : près de 5 000 étudiants admis cette année à l'école de…", "options": ["Avocat", "Médecin", "Pilote de ligne", "Commissaire de police"]}, {"id": "b019", "date": "2026-12-09", "cat": "Tendance", "q": "Les Comedy Wildlife Awards récompensent chaque année les photos les plus drôles…", "options": ["D'animaux", "De mariages", "De bébés", "De politiques"]}, {"id": "b020", "date": "2026-12-10", "cat": "Société", "q": "Saisie record au large des Antilles : 7 tonnes de…", "options": ["Cocaïne", "Cannabis", "Faux billets", "Cigarettes"]}, {"id": "b021", "date": "2026-12-09", "cat": "Écologie", "q": "Selon un rapport américain, la banquise arctique est…", "options": ["À son plus bas niveau", "Revenue à la normale", "En train de grossir", "Introuvable sur les cartes"]}, {"id": "b022", "date": "2026-12-10", "cat": "Écologie", "q": "Si les courants de l'Atlantique ralentissent, la Bretagne pourrait…", "options": ["Se refroidir", "Devenir tropicale", "Gagner des plages", "Perdre ses marées"]}, {"id": "b023", "date": "2026-12-09", "cat": "Culture", "q": "Quel magazine de rock fête ses 60 ans ?", "options": ["Rock & Folk", "Les Inrocks", "Télérama", "Technikart"]}, {"id": "b024", "date": "2026-12-10", "cat": "Politique", "q": "Les députés américains veulent interdire aux élus d'acheter…", "options": ["Des actions en Bourse", "Des cryptomonnaies", "Des armes", "Des voitures étrangères"]}, {"id": "b025", "date": "2026-12-08", "cat": "Finance", "q": "Selon l'AMF, combien de jeunes veulent investir en actions d'ici 1 an ?", "options": ["Plus de la moitié", "1 sur 10", "Presque aucun", "Tous"]}, {"id": "b026", "date": "2026-12-09", "cat": "Politique", "q": "Thomas Guénolé lance sur YouTube une formation à…", "options": ["La désobéissance civile", "La prise de parole", "La cuisine anti-gaspi", "La méditation"]}, {"id": "b027", "date": "2026-12-14", "cat": "Économie", "q": "Les tickets-restaurants viennent d'être réformés. Avec eux, on pourra toujours…", "options": ["Faire ses courses", "Payer son loyer", "Acheter de l'essence", "Aller au cinéma"]}, {"id": "b028", "date": "2026-12-09", "cat": "Politique", "q": "Pour la 1re fois depuis 1945, l'extrême droite dirige une région de quel pays ?", "options": ["L'Allemagne", "L'Autriche", "La Belgique", "La Suisse"]}, {"id": "b029", "date": "2026-12-09", "cat": "Réseaux", "q": "« Vous ouvrez TikTok, vous avez … partout. » Quel candidat cartonne sur l'appli ?", "options": ["David Lisnard", "François Bayrou", "Jordan Bardella", "Raphaël Glucksmann"]}, {"id": "b030", "date": "2026-12-14", "cat": "Médias", "q": "L'Arcom inflige des amendes record à quelle chaîne ?", "options": ["CNews", "BFMTV", "TF1", "LCI"]}, {"id": "b031", "date": "2026-12-14", "cat": "Sport", "q": "Qui diffusera la Ligue 1 de foot, après avoir gagné ses droits ?", "options": ["BeIN Sports", "Netflix", "Canal+", "TF1"]}, {"id": "b032", "date": "2026-12-14", "cat": "Art", "q": "Le plus grand des musées Guggenheim vient d'ouvrir. Où ?", "options": ["À Abou Dhabi", "À Paris", "À Tokyo", "À Rio"]}, {"id": "b033", "date": "2026-12-10", "cat": "Culture", "q": "L'écrivain Kamel Daoud est jugé pour avoir…", "options": ["Utilisé l'histoire d'une femme", "Copié un autre roman", "Insulté un juré du Goncourt", "Vendu de faux autographes"]}, {"id": "b034", "date": "2026-12-09", "cat": "Société", "q": "L'influenceur masculiniste Andrew Tate est de nouveau inculpé. Où ?", "options": ["Au Royaume-Uni", "En France", "Au Brésil", "En Australie"]}, {"id": "b035", "date": "2026-12-09", "cat": "Cinéma", "q": "Quel film sort avec des critiques enthousiastes, adapté du best-seller de Valérie Perrin ?", "options": ["Changer l'eau des fleurs", "Fais-moi une place", "La Femme de ménage", "L'Amour ouf"]}, {"id": "b036", "date": "2026-12-08", "cat": "Politique", "q": "Pour calmer les lycéens, le gouvernement promet combien de places en plus à la fac ?", "options": ["60 000", "600", "6 000", "600 000"]}, {"id": "b037", "date": "2026-12-09", "cat": "Économie", "q": "MaPrimeRénov' en 2027 : son budget baisse de…", "options": ["30 %", "3 %", "50 %", "90 %"]}, {"id": "b038", "date": "2026-12-09", "cat": "Féminisme", "q": "En Éthiopie, le meurtre de la coureuse Firehiwot Gesese relance le débat sur…", "options": ["Les violences conjugales", "Le dopage", "Les primes des athlètes", "Les marathons trop longs"]}, {"id": "b039", "date": "2026-12-15", "cat": "Société", "q": "Le 19/12, les réseaux appellent à une nouvelle journée de mobilisation contre…", "options": ["La vie chère", "La réforme du bac", "Les trottinettes", "Le passage à l'heure d'hiver"]}, {"id": "b040", "date": "2026-12-14", "cat": "Mode", "q": "Quelle maison de joaillerie s'installe au 100 avenue des Champs-Élysées ?", "options": ["Tiffany & Co.", "Cartier", "Chaumet", "Boucheron"]}]/*FIN*/;
+const BT_N = 7, BT_MS = 15000, BT_AURA = { win: 1000, draw: 500, loss: 200 };
+let btCache = null;
+const btUrl = (code) => location.origin + location.pathname + "?b=" + code;
+const btById = (id) => BATTLE.find((q) => q.id === id);
+const btRes = (b) => (b.my_points > b.rival_points ? "win" : b.my_points < b.rival_points ? "loss" : "draw");
+const btLive = (b) => new Date(b.expires_at) > new Date();
+const btOrder = (q) => { const k = [0, 1, 2, 3]; let h = qHash(q.id + q.q); for (let i = 3; i > 0; i--) { h = Math.imul(h ^ (h >>> 15), 2246822519) >>> 0; const j = h % (i + 1); [k[i], k[j]] = [k[j], k[i]]; } return k; };
+function btPick() {
+  const seen = new Set(profile.btSeen || []), limit = iso(new Date(Date.now() - 30 * 864e5));
+  const fresh = BATTLE.filter((q) => q.date >= limit), pool = fresh.length >= BT_N ? fresh : BATTLE;
+  const mix = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  return mix(pool.filter((q) => !seen.has(q.id))).concat(mix(pool.filter((q) => seen.has(q.id)))).slice(0, BT_N).map((q) => q.id);
+}
+// Score pas encore envoyé (réseau coupé, page fermée en cours de partie) : on l'envoie dès que possible.
+async function btFlush() {
+  const runs = profile.btRun || {};
+  for (const code of Object.keys(runs)) {
+    const r = runs[code];
+    try { await sb("rpc/submit_battle", { method: "POST", body: { battle_code: code, pts: r.pts, good_count: r.good, answer_list: r.answers } }); delete runs[code]; saveProfile(); }
+    catch (e) { if (e.code === "P0001") { delete runs[code]; saveProfile(); } }
+  }
+}
+async function btLoad(fresh) {
+  if (!fresh && btCache && Date.now() - btCache.at < 60000) return btCache.list;
+  await btFlush();
+  const list = await sb("rpc/my_battles", { method: "POST", body: {} });
+  btCache = { at: Date.now(), list: list || [] };
+  return btCache.list;
+}
+function btOverlay(html) {
+  document.querySelectorAll(".bt").forEach((x) => x.remove());
+  const ov = $(`<div class="bt" role="dialog" aria-modal="true" aria-label="Battle">${html}</div>`);
+  document.body.appendChild(ov); document.body.classList.add("bt-open"); window.scrollTo(0, 0);
+  return ov;
+}
+const btClose = () => { document.querySelectorAll(".bt").forEach((x) => x.remove()); document.body.classList.remove("bt-open"); btCache = null; render(false); };
+async function btShare(code, pts, btn) {
+  const url = btUrl(code), text = `Battle d'aura : j'ai fait ${pts} points sur l'actu. 7 questions, 15 secondes chacune. À toi de me battre !`;
+  track("battle-partagee", "defis");
+  if (navigator.share) { try { await navigator.share({ title: "Aura", text, url }); return; } catch (e) { if (e.name === "AbortError") return; } }
+  const label = btn.textContent;
+  try { await navigator.clipboard.writeText(text + " " + url); btn.textContent = "Lien copié"; setTimeout(() => { btn.textContent = label; }, 2200); }
+  catch (e) { prompt("Copie ce lien et envoie-le :", url); }
+}
+// Avant de jouer.
+function btIntro(b) {
+  const ov = btOverlay(`<div class="bt-top"><button type="button" class="bt-x" aria-label="Fermer">×</button></div>
+    <div class="bt-mid">
+      <p class="bt-kicker">Battle d'aura</p>
+      <p class="bt-big">${b.mine ? "À toi de lancer" : `${esc(b.rival || "Un ami")} te défie`}</p>
+      <p class="bt-lead">7 questions sur l'actu.<br>15 secondes par question.<br>${b.mine ? "Tu joues d'abord, puis tu envoies le défi." : "Son score reste caché jusqu'à la fin."}</p>
+      <p class="bt-small">Victoire +1 000 aura · égalité +500 · défaite +200</p>
+    </div>
+    <div class="bt-actions"><button class="btn btn-play" type="button">C'est parti</button></div>`);
+  ov.querySelector(".bt-x").onclick = btClose;
+  ov.querySelector(".btn-play").onclick = () => btPlay(b);
+}
+// La partie.
+function btPlay(b) {
+  const qs = b.questions.map(btById).filter(Boolean);
+  if (qs.length < BT_N) { alert("Recharge la page pour avoir les dernières questions, puis réessaie."); return; }
+  track("battle-commencee", b.mine ? "lanceur" : "adversaire");
+  const ov = btOverlay(`<div class="bt-top"><button type="button" class="bt-x" aria-label="Quitter">×</button><span class="bt-n"></span><span class="bt-pts">0 pt</span></div>
+    <div class="bt-timer"><i></i></div><div class="bt-body"></div>`);
+  profile.btRun = profile.btRun || {};
+  const run = profile.btRun[b.code] = { pts: 0, good: 0, answers: [] }; saveProfile();
+  let i = 0, timer = null, t0 = 0, locked = false;
+  const bar = ov.querySelector(".bt-timer i");
+  const show = () => {
+    const q = qs[i]; locked = false;
+    ov.querySelector(".bt-n").textContent = `${i + 1}/${BT_N}`;
+    const body = ov.querySelector(".bt-body"); body.innerHTML = "";
+    body.appendChild($(`<div class="bt-q"><span class="bt-cat">${esc(q.cat)}</span><p class="bt-text">${esc(q.q)}</p>
+      <div class="bt-opts">${btOrder(q).map((k) => `<button type="button" class="ans bt-opt" data-k="${k}">${esc(q.options[k])}</button>`).join("")}</div><p class="bt-late" hidden>Temps écoulé</p></div>`));
+    body.querySelectorAll(".bt-opt").forEach((x) => { x.onclick = () => answer(Number(x.dataset.k)); });
+    bar.style.transition = "none"; bar.style.transform = "scaleX(1)"; void bar.offsetWidth;
+    bar.style.transition = `transform ${BT_MS}ms linear`; bar.style.transform = "scaleX(0)";
+    t0 = performance.now(); clearTimeout(timer); timer = setTimeout(() => answer(-1), BT_MS);
+  };
+  const answer = (k) => {
+    if (locked) return; locked = true; clearTimeout(timer);
+    const ms = Math.min(BT_MS, Math.round(performance.now() - t0)), ok = k === 0;
+    if (ok) { run.good++; run.pts += 100 + Math.round((50 * (BT_MS - ms)) / BT_MS); }
+    run.answers.push({ k, ms }); saveProfile();
+    const w = bar.getBoundingClientRect().width / bar.parentNode.getBoundingClientRect().width;
+    bar.style.transition = "none"; bar.style.transform = `scaleX(${w})`;
+    ov.querySelectorAll(".bt-opt").forEach((x) => { const kk = Number(x.dataset.k); x.disabled = true; x.classList.add(kk === 0 ? "right" : kk === k ? "wrong" : "dim"); });
+    if (k === -1) ov.querySelector(".bt-late").hidden = false;
+    ov.querySelector(".bt-pts").textContent = `${run.pts} pt${run.pts > 1 ? "s" : ""}`;
+    setTimeout(() => { i++; if (i < BT_N) show(); else finish(); }, ok ? 800 : 1500);
+  };
+  const finish = async () => {
+    profile.btSeen = [...new Set([...(profile.btSeen || []), ...b.questions])].slice(-400); saveProfile();
+    ov.querySelector(".bt-body").innerHTML = `<p class="bt-lead">Envoi de ton score…</p>`;
+    await btFlush();
+    track("battle-terminee", b.mine ? "lanceur" : "adversaire", { points: run.pts });
+    if (b.mine && !b.rival_played) btSent(b, run);
+    else { btCache = null; try { const list = await btLoad(true); const x = list.find((y) => y.code === b.code); if (x && x.rival_played) return btResult(x); } catch (e) {} btSent(b, run); }
+  };
+  ov.querySelector(".bt-x").onclick = () => {
+    if (!confirm("Quitter la battle ? Ton score sera envoyé tel quel.")) return;
+    clearTimeout(timer); while (run.answers.length < BT_N) run.answers.push({ k: -1, ms: BT_MS }); saveProfile();
+    btFlush().finally(btClose);
+  };
+  show();
+}
+// Après avoir joué en premier : envoyer le défi.
+function btSent(b, run) {
+  const ov = btOverlay(`<div class="bt-top"><button type="button" class="bt-x" aria-label="Fermer">×</button></div>
+    <div class="bt-mid">
+      <p class="bt-kicker">Ton score</p>
+      <p class="bt-big">${fmtN(run.pts)} pts</p>
+      <p class="bt-lead">${run.good} bonne${run.good > 1 ? "s" : ""} réponse${run.good > 1 ? "s" : ""} sur 7.</p>
+      <p class="bt-small">${!b.mine ? "Ton score est enregistré. Le résultat s'affiche dans Défis." : b.rival ? `${esc(b.rival)} n'a pas encore joué. Tu verras le résultat dans Défis.` : "Envoie le lien à un ami. Il a 48 h pour te battre."}</p>
+    </div>
+    <div class="bt-actions">${b.mine ? `<button class="btn btn-play" type="button">${b.rival ? "Relancer " + esc(b.rival) : "Envoyer le défi"}</button><button type="button" class="fr-link">Plus tard</button>` : `<button class="btn btn-play bt-done" type="button">Voir mes défis</button>`}</div>`);
+  ov.querySelector(".bt-x").onclick = btClose;
+  if (!b.mine) { ov.querySelector(".bt-done").onclick = btClose; return; }
+  ov.querySelector(".fr-link").onclick = btClose;
+  ov.querySelector(".btn-play").onclick = (ev) => btShare(b.code, run.pts, ev.target);
+}
+// Résultat : les 2 scores, l'aura, et les réponses de chacun.
+function btResult(b) {
+  const r = btRes(b), qs = b.questions.map(btById);
+  const mark = (a, k) => { const x = (a || [])[k]; return x && x.k === 0 ? `<span class="bt-ok">✓</span>` : `<span class="bt-ko">✗</span>`; };
+  const ov = btOverlay(`<div class="bt-top"><button type="button" class="bt-x" aria-label="Fermer">×</button></div>
+    <div class="bt-mid bt-res">
+      <p class="bt-kicker">Battle contre ${esc(b.rival || "ton adversaire")}</p>
+      <p class="bt-big">${{ win: "Victoire !", draw: "Égalité", loss: "Perdu, cette fois" }[r]}</p>
+      <div class="bt-vs">
+        <div class="bt-side${r === "win" ? " top" : ""}"><small>Toi</small><b>${fmtN(b.my_points)}</b><small>${b.my_good}/7</small></div>
+        <div class="bt-side${r === "loss" ? " top" : ""}"><small>${esc(b.rival || "Adversaire")}</small><b>${fmtN(b.rival_points)}</b><small>${b.rival_good}/7</small></div>
+      </div>
+      <p class="bt-aura">+${fmtN(BT_AURA[r])} aura</p>
+      <p class="bt-small">Pour le Palmarès. 3 battles comptent au maximum par jour.</p>
+      <ol class="bt-recap">${qs.map((q, k) => q ? `<li><span class="bt-marks">${mark(b.my_answers, k)}${mark(b.rival_answers, k)}</span>${esc(q.q)}<small>${esc(q.options[0])}</small></li>` : "").join("")}</ol>
+      <p class="bt-small">Colonnes : toi, puis ${esc(b.rival || "ton adversaire")}.</p>
+    </div>
+    <div class="bt-actions"><button class="btn btn-play" type="button">Revanche</button><button type="button" class="fr-link">Fermer</button></div>`);
+  if (r === "win") setTimeout(() => { try { confetti(); } catch (e) {} }, 200);
+  ov.querySelector(".bt-x").onclick = btClose;
+  ov.querySelector(".fr-link").onclick = btClose;
+  ov.querySelector(".btn-play").onclick = (ev) => { track("battle-revanche", "resultat"); btStart(ev.target); };
+}
+async function btStart(btn) {
+  if (btn) btn.disabled = true;
+  try {
+    const ids = btPick();
+    const code = await sb("rpc/create_battle", { method: "POST", body: { question_ids: ids } });
+    track("battle-lancee", "defis");
+    btIntro({ code, questions: ids, mine: true, rival: null, rival_played: false });
+  } catch (e) { alert(sbMsg(e)); }
+  finally { if (btn) btn.disabled = false; }
+}
+// Lien reçu (?b=code) : on devient l'adversaire, puis on joue (ou on voit le résultat si c'est déjà fait).
+async function btOpenCode(code) {
+  try {
+    const rows = await sb("rpc/join_battle", { method: "POST", body: { battle_code: code } });
+    const j = rows && rows[0]; if (!j) return;
+    const list = await btLoad(true), x = list.find((y) => y.code === j.code);
+    if (x && x.my_points != null) return x.rival_played ? btResult(x) : btSent({ ...x }, { pts: x.my_points, good: x.my_good });
+    if (j.expired) { alert("Trop tard : cette battle a expiré."); return; }
+    btIntro({ code: j.code, questions: j.questions, mine: j.mine, rival: j.rival, rival_played: x ? x.rival_played : false });
+  } catch (e) { alert(sbMsg(e)); }
+}
+// Onglet Défis : en haut, les battles.
+function btSection(body) {
+  const box = $(`<div class="bt-sec">
+    <p class="lg-label">Battles</p>
+    <div class="lg-hero"><b>Lance une battle</b><p>7 questions sur l'actu, 15 secondes chacune. Défie un ami, le meilleur score gagne.</p><button class="btn btn-play" type="button">Lancer une battle</button></div>
+    <div class="bt-lists"></div>
+  </div>`);
+  box.querySelector(".lg-hero .btn-play").onclick = (ev) => btStart(ev.target);
+  body.appendChild(box);
+  const lists = box.querySelector(".bt-lists");
+  (async () => { try {
+    const list = await btLoad(true);
+    if (!box.isConnected) return;
+    const hours = (b) => Math.max(1, Math.round((new Date(b.expires_at) - Date.now()) / 36e5));
+    const row = (html, fn) => { const x = $(`<button type="button" class="lg-card bt-row">${html}</button>`); x.onclick = fn; return x; };
+    const play = list.filter((b) => b.my_points == null && btLive(b));
+    const wait = list.filter((b) => b.my_points != null && !b.rival_played && btLive(b));
+    const done = list.filter((b) => b.my_points != null && b.rival_played).slice(0, 5);
+    if (play.length) { lists.appendChild($(`<p class="lg-label">À toi de jouer</p>`)); play.forEach((b) => lists.appendChild(row(`<span class="lg-main"><b>${b.mine ? "Ta battle à finir" : `${esc(b.rival || "Un ami")} te défie`}</b><small>Encore ${hours(b)} h pour jouer</small></span><span class="bt-go">Jouer</span>`, () => btIntro(b)))); }
+    if (wait.length) { lists.appendChild($(`<p class="lg-label">En attente</p>`)); wait.forEach((b) => { const x = row(`<span class="lg-main"><b>${b.rival ? `${esc(b.rival)} n'a pas encore joué` : "Personne n'a encore relevé le défi"}</b><small>Ton score : ${fmtN(b.my_points)} pts · encore ${hours(b)} h</small></span><span class="bt-go">Relancer</span>`, () => {}); x.onclick = () => btShare(b.code, b.my_points, x.querySelector(".bt-go")); lists.appendChild(x); }); }
+    if (done.length) { lists.appendChild($(`<p class="lg-label">Résultats</p>`)); done.forEach((b) => { const r = btRes(b); lists.appendChild(row(`<span class="lg-main"><b>${{ win: "Victoire", draw: "Égalité", loss: "Défaite" }[r]} contre ${esc(b.rival || "ton adversaire")}</b><small>${fmtN(b.my_points)} à ${fmtN(b.rival_points)}</small></span><span class="bt-go">+${fmtN(BT_AURA[r])}</span>`, () => btResult(b))); }); }
+  } catch (e) { if (e.code === "PGRST202" || e.code === "42883") box.remove(); } })();
+}
+// Accueil : « Babou te défie. À toi de jouer ! »
+function btHomeLine(host) {
+  if (!profile.sbReady || !sbSession) return;
+  (async () => { try {
+    const list = await btLoad(false);
+    const b = list.find((x) => x.my_points == null && !x.mine && btLive(x));
+    if (!b || !host.isConnected) return;
+    const x = $(`<button type="button" class="lg-line bt-line"><span><b>${esc(b.rival || "Un ami")}</b> te défie. À toi de jouer !</span><span aria-hidden="true">›</span></button>`);
+    x.onclick = () => { track("battle-ouverte", "accueil"); btIntro(b); };
+    host.prepend(x);
+  } catch (e) {} })();
 }
 
 // Accueil de l'onglet : mes ligues, puis le Palmarès.
@@ -3159,6 +3406,9 @@ reset();
 // Lien d'invitation (?g=code) : on le garde, on nettoie l'adresse, et on ouvre le Classement.
 { const g = new URLSearchParams(location.search).get("g");
   if (g && /^[a-z0-9]{4,16}$/i.test(g)) { profile.pendingJoin = g.toLowerCase(); saveProfile(); history.replaceState(null, "", location.pathname + location.hash); tab = "friends"; lgOpen = null; render(); } }
+// Lien de battle (?b=code) : comme une invitation, on garde le code et on ouvre Défis.
+{ const b = new URLSearchParams(location.search).get("b");
+  if (b && /^[a-z0-9]{4,16}$/i.test(b)) { profile.pendingBattle = b.toLowerCase(); saveProfile(); history.replaceState(null, "", location.pathname + location.hash); tab = "friends"; lgOpen = null; render(); } }
 sbSync();
 // Palmarès de la semaine passée (26/11) : le lundi (ou à la 1re ouverture de la semaine), une seule fois.
 async function showPalmares() {
