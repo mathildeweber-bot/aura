@@ -673,8 +673,11 @@ body.bt-open .tabs, body.bt-open #cta { display: none; }
 .bt-n { font-variant-numeric: tabular-nums; color: var(--muted); }
 .bt-pts { background: var(--ink); color: var(--bg); border-radius: 999px; padding: 5px 12px; font-size: 14px; font-variant-numeric: tabular-nums; }
 .bt-timer { height: 8px; background: var(--tile); border-radius: 999px; overflow: hidden; margin: 12px 0 22px; }
-.bt-timer i { display: block; height: 100%; background: #e0457b; transform-origin: left; }
-.bt-cat { display: inline-block; font-family: var(--label); font-weight: 700; font-size: 12px; letter-spacing: 0.05em; text-transform: uppercase; color: #d0679a; margin-bottom: 8px; }
+.bt-timer i { display: block; height: 100%; background: #1f8a5b; transform-origin: left; animation: btTime 15s linear both; }
+@keyframes btTime { 0% { transform: scaleX(1); background: #2fb37a; } 55% { background: #2fb37a; } 75% { background: #e8962e; } 100% { transform: scaleX(0); background: #c2453a; } }
+.bt-timer.hurry { animation: btShake .35s ease-in-out infinite; }
+@keyframes btShake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
+.bt-cat { display: inline-block; font-family: var(--label); font-weight: 700; font-size: 13px; letter-spacing: 0.05em; text-transform: uppercase; color: #ffffff; background: var(--cc, #d0679a); border-radius: 999px; padding: 3px 11px; margin-bottom: 10px; }
 .bt-text { font-size: 22px; font-weight: 700; line-height: 1.3; margin: 0 0 20px; }
 .bt-opts { display: flex; flex-direction: column; gap: 10px; }
 .bt-opt { width: 100%; text-align: left; cursor: pointer; }
@@ -682,13 +685,68 @@ body.bt-open .tabs, body.bt-open #cta { display: none; }
 .bt-mid { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 12px; padding: 10px 0 20px; }
 .bt-kicker { margin: 0; font-family: var(--label); font-weight: 700; font-size: 13px; letter-spacing: 0.05em; text-transform: uppercase; color: #d0679a; }
 .bt-big { margin: 0; font-family: var(--display); font-size: 38px; line-height: 1.05; text-transform: uppercase; }
+.bt-in { animation: celGrow .5s cubic-bezier(.2,1.4,.4,1) both; }
 .bt-lead { margin: 0; font-size: 17px; line-height: 1.45; }
 .bt-small { margin: 0; font-size: 14px; color: var(--muted); }
 .bt-vs { display: flex; gap: 12px; justify-content: center; width: 100%; }
 .bt-side { flex: 1; max-width: 160px; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 12px 8px; border-radius: 18px; background: var(--tile); }
 .bt-side b { font-family: var(--display); font-size: 30px; line-height: 1.1; }
 .bt-side small { font-size: 13px; color: var(--muted); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.bt-side.top { background: #fdeef4; color: #111111; box-shadow: inset 0 0 0 2px #e0457b; }
+.bt-side.top { background: #fdeef4; color: #111111; box-shadow: inset 0 0 0 2px #e0457b; animation: bump .45s ease; }
+.bt-side .bt-av { margin-bottom: 4px; }
+.bt-side b { font-variant-numeric: tabular-nums; }
+.bt-side.rolling b { color: #e0457b; }
+.bt-hide { visibility: hidden; }
+.bt-verdict { opacity: 0; }
+.bt-verdict.show { opacity: 1; animation: celGrow .55s cubic-bezier(.2,1.4,.4,1) both; }
+.bt-verdict.win { color: #e0457b; }
+.bt-verdict.loss { color: var(--muted); font-size: 30px; }
+.bt-after { display: flex; flex-direction: column; align-items: center; gap: 8px; opacity: 0; transform: translateY(10px); transition: opacity .4s, transform .4s; }
+.bt-after.show { opacity: 1; transform: none; }
+.bt-revenge { animation: btPulse 1.6s ease-in-out 3s infinite; }
+body.bt-open .confetti { z-index: 95; }
+/* Avatars et face-à-face */
+.bt-av { --c: #e0457b; flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--c); color: #ffffff; display: inline-flex; align-items: center; justify-content: center; font-family: var(--display); font-size: 16px; line-height: 1; }
+.bt-av.sm { width: 28px; height: 28px; font-size: 13px; }
+.bt-av.xl { width: 96px; height: 96px; font-size: 44px; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+.bt-face { display: inline-flex; align-items: center; flex: none; }
+.bt-face i { font-style: normal; font-family: var(--display); font-size: 10px; color: var(--muted); margin: 0 3px; }
+.bt-face.big .bt-av { width: 64px; height: 64px; font-size: 28px; }
+.bt-face.big i { font-size: 18px; color: #e0457b; margin: 0 10px; }
+/* Écran VS */
+.bt-vsx { flex: 1; display: grid; grid-template-columns: 1fr auto 1fr; align-content: center; align-items: center; justify-items: center; gap: 10px; text-align: center; }
+.bt-vsx > div { display: flex; flex-direction: column; align-items: center; gap: 10px; min-width: 0; }
+.bt-vsx b { font-size: 16px; max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bt-vsl { animation: btFromL .5s cubic-bezier(.2,1.2,.4,1) both; }
+.bt-vsr { animation: btFromR .5s cubic-bezier(.2,1.2,.4,1) .1s both; }
+.bt-vsw { font-family: var(--display); font-size: 40px; color: #e0457b; animation: celGrow .45s cubic-bezier(.2,1.6,.4,1) .35s both; }
+.bt-count { grid-column: 1 / -1; margin: 30px 0 0; font-family: var(--display); font-size: 64px; line-height: 1; min-height: 64px; }
+.bt-count.tick { animation: btTick .6s ease-out both; }
+@keyframes btFromL { from { transform: translateX(-120%); opacity: 0; } }
+@keyframes btFromR { from { transform: translateX(120%); opacity: 0; } }
+@keyframes btTick { 0% { transform: scale(1.8); opacity: 0; } 30% { transform: scale(1); opacity: 1; } 100% { transform: scale(.9); opacity: .2; } }
+/* Course */
+.bt-race { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+.bt-lane { display: flex; align-items: center; gap: 8px; }
+.bt-track { flex: 1; height: 10px; border-radius: 999px; background: var(--tile); overflow: hidden; }
+.bt-track i { display: block; height: 100%; border-radius: 999px; background: #e0457b; transform: scaleX(0); transform-origin: left; transition: transform .6s cubic-bezier(.2,1.2,.4,1); }
+.bt-lane.them .bt-track i { background: #7a4fd0; }
+.bt-lp { min-width: 44px; text-align: right; font-variant-numeric: tabular-nums; font-size: 15px; }
+.bt-lane.hit .bt-av { animation: bump .45s ease; }
+.bt-lane.miss .bt-av { animation: btShake .3s ease 2; }
+.bt-lead-txt { margin: 2px 0 0; font-size: 13px; font-weight: 700; color: var(--muted); text-align: center; }
+.bt-lead-txt.up { color: var(--good); } .bt-lead-txt.down { color: #7a4fd0; }
+.bt-fire { display: inline-flex; align-items: center; gap: 4px; background: #fff1e0; color: #c0560f; border-radius: 999px; padding: 4px 10px; font-size: 13px; font-weight: 700; }
+.bt-fire svg { width: 15px; height: 15px; }
+.bt-fire.pop { animation: chipPop .5s ease; }
+/* Réponses */
+.bt-q { animation: btSlide .35s cubic-bezier(.2,1,.4,1) both; }
+@keyframes btSlide { from { transform: translateX(40px); opacity: 0; } }
+.bt-opt.pop { animation: chipPop .45s ease; }
+.bt-opt.shake { animation: btShake .3s ease 2; }
+.bt-float { position: fixed; z-index: 96; pointer-events: none; font-family: var(--display); font-size: 26px; color: #1f8a5b; text-shadow: 0 2px 0 #ffffff; animation: floatUp 1.05s ease-out both; }
+.bt-sending { margin-top: 40px; text-align: center; animation: btPulse 1.2s ease-in-out infinite; }
+@keyframes btPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }
 .bt-side.top small { color: #6b6a70; }
 .bt-aura { margin: 4px 0 0; background: #e0457b; color: #ffffff; border-radius: 999px; padding: 6px 16px; font-weight: 700; }
 .bt-res { justify-content: flex-start; }
@@ -714,6 +772,32 @@ body.bt-open .tabs, body.bt-open #cta { display: none; }
 .bt-lists { display: flex; flex-direction: column; gap: 10px; }
 .bt-lists:empty { display: none; }
 .bt-go { font-weight: 700; color: #d0679a; white-space: nowrap; }
+/* Onglet Défis */
+.bt-hero { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 8px; background: #121014; color: #ffffff; border-radius: 22px; padding: 20px 18px 16px; }
+.bt-hero > * { position: relative; }
+.bt-hero > b { font-family: var(--display); font-size: 24px; line-height: 1.1; text-transform: uppercase; }
+.bt-hero > p { margin: 0; font-size: 15px; color: #c9c7cf; }
+.bt-hero .bt-kicker { color: #ff7aa8; }
+.bt-hero .btn-play { margin-top: 6px; }
+.bt-glow { position: absolute; inset: -40%; background: radial-gradient(circle at 30% 30%, rgba(224, 69, 123, .55), transparent 45%), radial-gradient(circle at 75% 70%, rgba(122, 79, 208, .5), transparent 45%); animation: btGlow 8s ease-in-out infinite alternate; pointer-events: none; }
+@keyframes btGlow { to { transform: translate(8%, -6%) rotate(20deg); } }
+.bt-bolt { position: absolute; top: 16px; right: 16px; width: 40px; height: 40px; color: #ffdf6e; animation: btFloat 2.4s ease-in-out infinite; }
+.bt-bolt svg { width: 100%; height: 100%; }
+@keyframes btFloat { 50% { transform: translateY(-4px) rotate(-6deg); } }
+.bt-stats { display: flex; flex-wrap: wrap; gap: 6px; }
+.bt-stats span { display: inline-flex; align-items: center; gap: 4px; background: rgba(255,255,255,.1); border-radius: 999px; padding: 4px 10px; font-size: 13px; color: #ffffff; }
+.bt-stats .hot { background: rgba(255, 150, 60, .2); color: #ffb36b; }
+.bt-stats svg { width: 14px; height: 14px; }
+.bt-row { gap: 10px; }
+.bt-row .lg-main { min-width: 0; flex: 1; }
+.bt-row .lg-main b, .bt-row .lg-main small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bt-tag { flex: none; font-size: 13px; font-weight: 700; border-radius: 999px; padding: 5px 11px; white-space: nowrap; }
+.bt-tag.play { background: #e0457b; color: #ffffff; animation: btPulse 1.4s ease-in-out infinite; box-shadow: 0 4px 12px rgba(224, 69, 123, .35); }
+.bt-tag.wait { background: var(--tile); color: var(--muted); }
+.bt-tag.win { background: var(--good-soft); color: var(--good); }
+.bt-tag.loss { background: var(--bad-soft); color: var(--bad); }
+.bt-tag.draw { background: var(--tile); color: var(--ink); }
+@media (prefers-reduced-motion: reduce) { .bt *, .bt-sec * { animation: none !important; transition: none !important; } .bt-verdict, .bt-after { opacity: 1; transform: none; } }
 .bt-line b { color: #d0679a; }
 </style>
 </head>
@@ -2937,6 +3021,21 @@ const btUrl = (code) => location.origin + location.pathname + "?b=" + code;
 const btById = (id) => BATTLE.find((q) => q.id === id);
 const btRes = (b) => (b.my_points > b.rival_points ? "win" : b.my_points < b.rival_points ? "loss" : "draw");
 const btLive = (b) => new Date(b.expires_at) > new Date();
+const BT_RM = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+const btQPts = (ms) => 100 + Math.round((50 * (BT_MS - ms)) / BT_MS);
+const btBuzz = (p) => { try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) {} };
+const BT_COLORS = ["#e0457b", "#7a4fd0", "#1f8a5b", "#d9731a", "#2b6fd6", "#b8336a"];
+const btAv = (name, cls) => { const n = (name || "?").trim(); return `<span class="bt-av${cls ? " " + cls : ""}" style="--c:${n === "?" ? "#9a99a1" : BT_COLORS[qHash(n) % BT_COLORS.length]}" aria-hidden="true">${esc(n.charAt(0).toUpperCase() || "?")}</span>`; };
+const BT_CAT = { "Politique": "#2b6fd6", "Monde": "#2b6fd6", "Économie": "#1f8a5b", "Finance": "#1f8a5b", "Écologie": "#2f9e5e", "Sciences": "#2f9e5e", "Culture": "#7a4fd0", "Art": "#7a4fd0", "Cinéma": "#7a4fd0", "Mode": "#e0457b", "Tendance": "#e0457b", "Réseaux": "#e0457b", "Féminisme": "#b8336a", "Société": "#d9731a", "Médias": "#d9731a", "Sport": "#c2453a" };
+const BT_BOLT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>';
+const BT_FLAME = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c4 0 7-2.7 7-6.8 0-3.5-2.4-5.6-3.6-8.7-.5 2-1.5 3-2.6 3.4C13 6.6 11.4 4 8.8 2c.4 3.2-1.2 5.3-2.7 7.3C5 10.8 5 12.6 5 15.2 5 19.3 8 22 12 22Z"/></svg>';
+// Compteur qui défile (scores du résultat).
+function btCount(node, to, ms, fmt) {
+  fmt = fmt || fmtN;
+  if (BT_RM() || to <= 0) { node.textContent = fmt(to); return Promise.resolve(); }
+  return new Promise((done) => { const t0 = performance.now(); const step = (t) => { const k = Math.min(1, (t - t0) / ms); node.textContent = fmt(Math.round(to * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(step); else done(); }; requestAnimationFrame(step); });
+}
+const btWait = (ms) => new Promise((r) => setTimeout(r, BT_RM() ? 0 : ms));
 const btOrder = (q) => { const k = [0, 1, 2, 3]; let h = qHash(q.id + q.q); for (let i = 3; i > 0; i--) { h = Math.imul(h ^ (h >>> 15), 2246822519) >>> 0; const j = h % (i + 1); [k[i], k[j]] = [k[j], k[i]]; } return k; };
 function btPick() {
   const seen = new Set(profile.btSeen || []), limit = iso(new Date(Date.now() - 30 * 864e5));
@@ -2979,70 +3078,128 @@ async function btShare(code, pts, btn) {
 function btIntro(b) {
   const ov = btOverlay(`<div class="bt-top"><button type="button" class="bt-x" aria-label="Fermer">×</button></div>
     <div class="bt-mid">
+      <div class="bt-face big">${btAv(profile.name)}<i>VS</i>${btAv(b.mine ? b.rival || "?" : b.rival)}</div>
       <p class="bt-kicker">Battle d'aura</p>
       <p class="bt-big">${b.mine ? "À toi de lancer" : `${esc(b.rival || "Un ami")} te défie`}</p>
-      <p class="bt-lead">7 questions sur l'actu.<br>15 secondes par question.<br>${b.mine ? "Tu joues d'abord, puis tu envoies le défi." : "Son score reste caché jusqu'à la fin."}</p>
+      <p class="bt-lead">7 questions sur l'actu.<br>15 secondes par question.<br>${b.mine ? "Tu joues d'abord, puis tu envoies le défi." : "Tu le verras avancer pendant ta partie."}</p>
       <p class="bt-small">Victoire +1 000 aura · égalité +500 · défaite +200</p>
     </div>
     <div class="bt-actions"><button class="btn btn-play" type="button">C'est parti</button></div>`);
   ov.querySelector(".bt-x").onclick = btClose;
   ov.querySelector(".btn-play").onclick = () => btPlay(b);
 }
-// La partie.
+// La partie : écran VS, compte à rebours, puis 7 questions avec la course contre l'adversaire.
 function btPlay(b) {
   const qs = b.questions.map(btById).filter(Boolean);
   if (qs.length < BT_N) { alert("Recharge la page pour avoir les dernières questions, puis réessaie."); return; }
   track("battle-commencee", b.mine ? "lanceur" : "adversaire");
-  const ov = btOverlay(`<div class="bt-top"><button type="button" class="bt-x" aria-label="Quitter">×</button><span class="bt-n"></span><span class="bt-pts">0 pt</span></div>
-    <div class="bt-timer"><i></i></div><div class="bt-body"></div>`);
+  const me = profile.name || "Toi", rival = b.rival || "?";
+  // Course : les réponses de l'adversaire (juste ou faux, et le temps), s'il a déjà joué.
+  const ghostP = b.rival_played || !b.mine ? sb("rpc/battle_ghost", { method: "POST", body: { battle_code: b.code } }).catch(() => null) : Promise.resolve(null);
+  const ov = btOverlay(`<div class="bt-vsx">
+      <div class="bt-vsl">${btAv(me, "xl")}<b>Toi</b></div>
+      <span class="bt-vsw">VS</span>
+      <div class="bt-vsr">${btAv(rival, "xl")}<b>${esc(b.rival || "Ton futur adversaire")}</b></div>
+      <p class="bt-count" aria-live="assertive"></p>
+    </div>`);
   profile.btRun = profile.btRun || {};
   const run = profile.btRun[b.code] = { pts: 0, good: 0, answers: [] }; saveProfile();
-  let i = 0, timer = null, t0 = 0, locked = false;
-  const bar = ov.querySelector(".bt-timer i");
+  let ghost = null, gPts = 0, gDone = -1, gTimer = null;
+  let i = 0, timer = null, hurry = null, t0 = 0, locked = false, combo = 0, quit = false;
+  const start = async () => {
+    const cnt = ov.querySelector(".bt-count");
+    for (const t of ["3", "2", "1", "Go !"]) { if (quit) return; cnt.textContent = t; cnt.classList.remove("tick"); void cnt.offsetWidth; cnt.classList.add("tick"); btBuzz(15); await btWait(650); }
+    const g = await Promise.race([ghostP, btWait(1500).then(() => null)]);
+    if (Array.isArray(g) && g.length === BT_N) ghost = g;
+    if (quit) return;
+    ov.innerHTML = `<div class="bt-top"><button type="button" class="bt-x" aria-label="Quitter">×</button><span class="bt-n"></span><span class="bt-fire" hidden>${BT_FLAME}<span></span></span></div>
+      <div class="bt-race">
+        <div class="bt-lane me">${btAv(me, "sm")}<div class="bt-track"><i></i></div><b class="bt-lp">0</b></div>
+        ${ghost ? `<div class="bt-lane them">${btAv(rival, "sm")}<div class="bt-track"><i></i></div><b class="bt-lp">0</b></div><p class="bt-lead-txt" aria-live="polite">C'est parti contre ${esc(rival)}</p>` : ""}
+      </div>
+      <div class="bt-timer"><i></i></div><div class="bt-body"></div>`;
+    ov.querySelector(".bt-x").onclick = leave;
+    show();
+  };
+  const lane = (sel, pts) => { const l = ov.querySelector(".bt-lane." + sel); if (!l) return; l.querySelector(".bt-track i").style.transform = `scaleX(${Math.min(1, pts / 1050)})`; l.querySelector(".bt-lp").textContent = fmtN(pts); };
+  const leadTxt = () => {
+    const t = ov.querySelector(".bt-lead-txt"); if (!t) return;
+    const d = run.pts - gPts;
+    t.textContent = d > 0 ? `Tu mènes de ${fmtN(d)} pts` : d < 0 ? `${rival} mène de ${fmtN(-d)} pts` : "À égalité";
+    t.className = "bt-lead-txt " + (d > 0 ? "up" : d < 0 ? "down" : "");
+  };
+  // L'adversaire « répond » au moment où il avait répondu.
+  const ghostAnswer = (k) => {
+    if (!ghost || gDone >= k) return; gDone = k; clearTimeout(gTimer);
+    const a = ghost[k]; if (a.ok) gPts += btQPts(Math.min(BT_MS, a.ms));
+    lane("them", gPts);
+    const l = ov.querySelector(".bt-lane.them"); if (l) { l.classList.remove("hit", "miss"); void l.offsetWidth; l.classList.add(a.ok ? "hit" : "miss"); }
+    leadTxt();
+  };
   const show = () => {
     const q = qs[i]; locked = false;
     ov.querySelector(".bt-n").textContent = `${i + 1}/${BT_N}`;
     const body = ov.querySelector(".bt-body"); body.innerHTML = "";
-    body.appendChild($(`<div class="bt-q"><span class="bt-cat">${esc(q.cat)}</span><p class="bt-text">${esc(q.q)}</p>
+    const col = BT_CAT[q.cat] || "#d0679a";
+    body.appendChild($(`<div class="bt-q"><span class="bt-cat" style="--cc:${col}">${esc(q.cat)}</span><p class="bt-text">${esc(q.q)}</p>
       <div class="bt-opts">${btOrder(q).map((k) => `<button type="button" class="ans bt-opt" data-k="${k}">${esc(q.options[k])}</button>`).join("")}</div><p class="bt-late" hidden>Temps écoulé</p></div>`));
-    body.querySelectorAll(".bt-opt").forEach((x) => { x.onclick = () => answer(Number(x.dataset.k)); });
-    bar.style.transition = "none"; bar.style.transform = "scaleX(1)"; void bar.offsetWidth;
-    bar.style.transition = `transform ${BT_MS}ms linear`; bar.style.transform = "scaleX(0)";
-    t0 = performance.now(); clearTimeout(timer); timer = setTimeout(() => answer(-1), BT_MS);
+    body.querySelectorAll(".bt-opt").forEach((x) => { x.onclick = () => answer(Number(x.dataset.k), x); });
+    const tm = ov.querySelector(".bt-timer"), bar = tm.querySelector("i");
+    tm.classList.remove("hurry"); bar.style.animation = "none"; void bar.offsetWidth; bar.style.animation = "";
+    clearTimeout(timer); clearTimeout(hurry); clearTimeout(gTimer);
+    t0 = performance.now();
+    timer = setTimeout(() => answer(-1), BT_MS);
+    hurry = setTimeout(() => { tm.classList.add("hurry"); btBuzz(20); }, BT_MS - 3000);
+    if (ghost) gTimer = setTimeout(() => ghostAnswer(i), Math.min(BT_MS, ghost[i].ms));
   };
-  const answer = (k) => {
-    if (locked) return; locked = true; clearTimeout(timer);
+  const float = (btn, txt) => {
+    const r = btn.getBoundingClientRect();
+    const f = $(`<span class="bt-float">${txt}</span>`); f.style.left = r.left + r.width / 2 + "px"; f.style.top = r.top + r.height / 2 + "px";
+    document.body.appendChild(f); setTimeout(() => f.remove(), 1100);
+  };
+  const answer = (k, btn) => {
+    if (locked) return; locked = true; clearTimeout(timer); clearTimeout(hurry);
     const ms = Math.min(BT_MS, Math.round(performance.now() - t0)), ok = k === 0;
-    if (ok) { run.good++; run.pts += 100 + Math.round((50 * (BT_MS - ms)) / BT_MS); }
+    let gain = 0;
+    if (ok) { gain = btQPts(ms); run.good++; run.pts += gain; combo++; } else combo = 0;
     run.answers.push({ k, ms }); saveProfile();
-    const w = bar.getBoundingClientRect().width / bar.parentNode.getBoundingClientRect().width;
-    bar.style.transition = "none"; bar.style.transform = `scaleX(${w})`;
+    const tm = ov.querySelector(".bt-timer"); tm.classList.remove("hurry"); tm.querySelector("i").style.animationPlayState = "paused";
     ov.querySelectorAll(".bt-opt").forEach((x) => { const kk = Number(x.dataset.k); x.disabled = true; x.classList.add(kk === 0 ? "right" : kk === k ? "wrong" : "dim"); });
+    const rightBtn = ov.querySelector('.bt-opt[data-k="0"]');
+    if (ok) { rightBtn.classList.add("pop"); float(rightBtn, "+" + gain); btBuzz(30); }
+    else { if (btn) btn.classList.add("shake"); btBuzz([60, 40, 60]); }
     if (k === -1) ov.querySelector(".bt-late").hidden = false;
-    ov.querySelector(".bt-pts").textContent = `${run.pts} pt${run.pts > 1 ? "s" : ""}`;
-    setTimeout(() => { i++; if (i < BT_N) show(); else finish(); }, ok ? 800 : 1500);
+    lane("me", run.pts);
+    const fire = ov.querySelector(".bt-fire");
+    if (combo >= 3) { fire.hidden = false; fire.querySelector("span").textContent = `En feu : ${combo} d'affilée`; fire.classList.remove("pop"); void fire.offsetWidth; fire.classList.add("pop"); }
+    else fire.hidden = true;
+    // L'adversaire termine aussi cette question, pour que la course reste juste.
+    setTimeout(() => ghostAnswer(i), ghost && ghost[i].ms > ms ? 350 : 0);
+    if (!ghost || ghost[i].ms <= ms) leadTxt();
+    setTimeout(() => { if (quit) return; i++; if (i < BT_N) show(); else finish(); }, ok ? 900 : 1500);
   };
   const finish = async () => {
     profile.btSeen = [...new Set([...(profile.btSeen || []), ...b.questions])].slice(-400); saveProfile();
-    ov.querySelector(".bt-body").innerHTML = `<p class="bt-lead">Envoi de ton score…</p>`;
+    ov.querySelector(".bt-body").innerHTML = `<p class="bt-lead bt-sending">Envoi de ton score…</p>`;
     await btFlush();
     track("battle-terminee", b.mine ? "lanceur" : "adversaire", { points: run.pts });
     if (b.mine && !b.rival_played) btSent(b, run);
     else { btCache = null; try { const list = await btLoad(true); const x = list.find((y) => y.code === b.code); if (x && x.rival_played) return btResult(x); } catch (e) {} btSent(b, run); }
   };
-  ov.querySelector(".bt-x").onclick = () => {
+  const leave = () => {
     if (!confirm("Quitter la battle ? Ton score sera envoyé tel quel.")) return;
-    clearTimeout(timer); while (run.answers.length < BT_N) run.answers.push({ k: -1, ms: BT_MS }); saveProfile();
+    quit = true; clearTimeout(timer); clearTimeout(hurry); clearTimeout(gTimer);
+    while (run.answers.length < BT_N) run.answers.push({ k: -1, ms: BT_MS }); saveProfile();
     btFlush().finally(btClose);
   };
-  show();
+  start();
 }
 // Après avoir joué en premier : envoyer le défi.
 function btSent(b, run) {
   const ov = btOverlay(`<div class="bt-top"><button type="button" class="bt-x" aria-label="Fermer">×</button></div>
     <div class="bt-mid">
       <p class="bt-kicker">Ton score</p>
-      <p class="bt-big">${fmtN(run.pts)} pts</p>
+      <p class="bt-big bt-in">${fmtN(run.pts)} pts</p>
       <p class="bt-lead">${run.good} bonne${run.good > 1 ? "s" : ""} réponse${run.good > 1 ? "s" : ""} sur 7.</p>
       <p class="bt-small">${!b.mine ? "Ton score est enregistré. Le résultat s'affiche dans Défis." : b.rival ? `${esc(b.rival)} n'a pas encore joué. Tu verras le résultat dans Défis.` : "Envoie le lien à un ami. Il a 48 h pour te battre."}</p>
     </div>
@@ -3064,18 +3221,35 @@ function btResult(b) {
   const ov = btOverlay(`<div class="bt-top"><button type="button" class="bt-x" aria-label="Fermer">×</button></div>
     <div class="bt-mid bt-res">
       <p class="bt-kicker">Battle contre ${esc(b.rival || "ton adversaire")}</p>
-      <p class="bt-big">${{ win: "Victoire !", draw: "Égalité", loss: "Perdu, cette fois" }[r]}</p>
+      <p class="bt-big bt-verdict ${r}" aria-live="polite">&nbsp;</p>
       <div class="bt-vs">
-        <div class="bt-side${r === "win" ? " top" : ""}"><small>Toi</small><b>${fmtN(b.my_points)}</b><small>${b.my_good}/7</small></div>
-        <div class="bt-side${r === "loss" ? " top" : ""}"><small>${esc(b.rival || "Adversaire")}</small><b>${fmtN(b.rival_points)}</b><small>${b.rival_good}/7</small></div>
+        <div class="bt-side me">${btAv(profile.name, "sm")}<small>Toi</small><b>0</b><small>${b.my_good}/7</small></div>
+        <div class="bt-side them">${btAv(b.rival, "sm")}<small>${esc(b.rival || "Adversaire")}</small><b>?</b><small class="bt-hide">${b.rival_good}/7</small></div>
       </div>
-      <p class="bt-aura">+${fmtN(BT_AURA[r])} aura</p>
-      <p class="bt-small">Pour le Palmarès. 3 battles comptent au maximum par jour.</p>
+      <div class="bt-after">
+        <p class="bt-aura">+0 aura</p>
+        <p class="bt-small">${r === "loss" ? `Il t'a manqué ${fmtN(b.rival_points - b.my_points + 1)} pts. Prends ta revanche !` : "Pour le Palmarès. 3 battles comptent au maximum par jour."}</p>
+      </div>
       <p class="bt-small bt-hint">Touche une question pour voir les réponses et la source.</p>
       <div class="bt-recap">${qs.map((q, k) => (q ? item(q, k) : "")).join("")}</div>
     </div>
-    <div class="bt-actions"><button class="btn btn-play" type="button">Revanche</button><button type="button" class="fr-link">Fermer</button></div>`);
-  if (r === "win") setTimeout(() => { try { confetti(); } catch (e) {} }, 200);
+    <div class="bt-actions"><button class="btn btn-play${r === "loss" ? " bt-revenge" : ""}" type="button">Revanche</button><button type="button" class="fr-link">Fermer</button></div>`);
+  // Révélation : ton score, puis celui de l'adversaire, puis le verdict.
+  (async () => {
+    const sides = ov.querySelectorAll(".bt-side");
+    await btWait(300);
+    await btCount(sides[0].querySelector("b"), b.my_points, 900);
+    await btWait(350);
+    sides[1].classList.add("rolling");
+    await btCount(sides[1].querySelector("b"), b.rival_points, 1400);
+    sides[1].classList.remove("rolling"); sides[1].querySelector(".bt-hide").classList.remove("bt-hide");
+    await btWait(250);
+    if (r !== "draw") sides[r === "win" ? 0 : 1].classList.add("top");
+    const v = ov.querySelector(".bt-verdict"); v.textContent = { win: "Victoire !", draw: "Égalité", loss: "Perdu, cette fois" }[r]; v.classList.add("show");
+    ov.querySelector(".bt-after").classList.add("show");
+    btCount(ov.querySelector(".bt-aura"), BT_AURA[r], 900, (n) => `+${fmtN(n)} aura`);
+    if (r === "win") { btBuzz([40, 60, 40]); try { confetti(); } catch (e) {} }
+  })();
   ov.querySelector(".bt-x").onclick = btClose;
   ov.querySelector(".fr-link").onclick = btClose;
   ov.querySelector(".btn-play").onclick = (ev) => { track("battle-revanche", "resultat"); btStart(ev.target); };
@@ -3104,11 +3278,16 @@ async function btOpenCode(code) {
 // Onglet Défis : en haut, les battles.
 function btSection(body) {
   const box = $(`<div class="bt-sec">
-    <p class="lg-label">Battles</p>
-    <div class="lg-hero"><b>Lance une battle</b><p>7 questions sur l'actu, 15 secondes chacune. Défie un ami, le meilleur score gagne.</p><button class="btn btn-play" type="button">Lancer une battle</button></div>
+    <div class="bt-hero"><span class="bt-glow" aria-hidden="true"></span>
+      <span class="bt-bolt">${BT_BOLT}</span>
+      <p class="bt-kicker">Battle d'aura</p>
+      <b>Défie un ami sur l'actu</b>
+      <p>7 questions, 15 secondes chacune. Le meilleur score rafle 1 000 aura.</p>
+      <p class="bt-stats" hidden></p>
+      <button class="btn btn-play" type="button">Lancer une battle</button></div>
     <div class="bt-lists"></div>
   </div>`);
-  box.querySelector(".lg-hero .btn-play").onclick = (ev) => btStart(ev.target);
+  box.querySelector(".bt-hero .btn-play").onclick = (ev) => btStart(ev.target);
   body.appendChild(box);
   const lists = box.querySelector(".bt-lists");
   (async () => { try {
@@ -3116,12 +3295,21 @@ function btSection(body) {
     if (!box.isConnected) return;
     const hours = (b) => Math.max(1, Math.round((new Date(b.expires_at) - Date.now()) / 36e5));
     const row = (html, fn) => { const x = $(`<button type="button" class="lg-card bt-row">${html}</button>`); x.onclick = fn; return x; };
+    const face = (b) => btAv(b.rival || "?");
+    const tag = (cls, txt) => `<span class="bt-tag ${cls}">${txt}</span>`;
+    const all = list.filter((b) => b.my_points != null && b.rival_played);
+    if (all.length) {
+      const w = all.filter((b) => btRes(b) === "win").length, l = all.filter((b) => btRes(b) === "loss").length;
+      let st = 0; for (const b of all) { if (btRes(b) === "win") st++; else break; }
+      const el = box.querySelector(".bt-stats"); el.hidden = false;
+      el.innerHTML = `<span><b>${w}</b> victoire${w > 1 ? "s" : ""}</span><span><b>${l}</b> défaite${l > 1 ? "s" : ""}</span>${st >= 2 ? `<span class="hot">${BT_FLAME}<b>${st}</b> d'affilée</span>` : ""}`;
+    }
     const play = list.filter((b) => b.my_points == null && btLive(b));
     const wait = list.filter((b) => b.my_points != null && !b.rival_played && btLive(b));
     const done = list.filter((b) => b.my_points != null && b.rival_played).slice(0, 5);
-    if (play.length) { lists.appendChild($(`<p class="lg-label">À toi de jouer</p>`)); play.forEach((b) => lists.appendChild(row(`<span class="lg-main"><b>${b.mine ? "Ta battle à finir" : `${esc(b.rival || "Un ami")} te défie`}</b><small>Encore ${hours(b)} h pour jouer</small></span><span class="bt-go">Jouer</span>`, () => btIntro(b)))); }
-    if (wait.length) { lists.appendChild($(`<p class="lg-label">En attente</p>`)); wait.forEach((b) => { const x = row(`<span class="lg-main"><b>${b.rival ? `${esc(b.rival)} n'a pas encore joué` : "Personne n'a encore relevé le défi"}</b><small>Ton score : ${fmtN(b.my_points)} pts · encore ${hours(b)} h</small></span><span class="bt-go">Relancer</span>`, () => {}); x.onclick = () => btShare(b.code, b.my_points, x.querySelector(".bt-go")); lists.appendChild(x); }); }
-    if (done.length) { lists.appendChild($(`<p class="lg-label">Résultats</p>`)); done.forEach((b) => { const r = btRes(b); lists.appendChild(row(`<span class="lg-main"><b>${{ win: "Victoire", draw: "Égalité", loss: "Défaite" }[r]} contre ${esc(b.rival || "ton adversaire")}</b><small>${fmtN(b.my_points)} à ${fmtN(b.rival_points)}</small></span><span class="bt-go">+${fmtN(BT_AURA[r])}</span>`, () => btResult(b))); }); }
+    if (play.length) { lists.appendChild($(`<p class="lg-label">À toi de jouer</p>`)); play.forEach((b) => lists.appendChild(row(`${face(b)}<span class="lg-main"><b>${b.mine ? "Ta battle à finir" : `${esc(b.rival || "Un ami")} te défie`}</b><small>Encore ${hours(b)} h pour jouer</small></span>${tag("play", "À toi !")}`, () => btIntro(b)))); }
+    if (wait.length) { lists.appendChild($(`<p class="lg-label">En attente</p>`)); wait.forEach((b) => { const x = row(`${face(b)}<span class="lg-main"><b>${b.rival ? `${esc(b.rival)} n'a pas encore joué` : "Personne n'a encore relevé le défi"}</b><small>Ton score : ${fmtN(b.my_points)} pts · encore ${hours(b)} h</small></span>${tag("wait", "Relancer")}`, () => {}); x.onclick = () => btShare(b.code, b.my_points, x.querySelector(".bt-tag")); lists.appendChild(x); }); }
+    if (done.length) { lists.appendChild($(`<p class="lg-label">Résultats</p>`)); done.forEach((b) => { const r = btRes(b); lists.appendChild(row(`${face(b)}<span class="lg-main"><b>${esc(b.rival || "Ton adversaire")}</b><small>${fmtN(b.my_points)} à ${fmtN(b.rival_points)} · +${fmtN(BT_AURA[r])}</small></span>${tag(r, { win: "Victoire", draw: "Égalité", loss: "Défaite" }[r])}`, () => btResult(b))); }); }
   } catch (e) { if (e.code === "PGRST202" || e.code === "42883") box.remove(); } })();
 }
 // Accueil : « Babou te défie. À toi de jouer ! »
